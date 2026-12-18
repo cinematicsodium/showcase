@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEMO | Employee Onboarding Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&amp;display=swap">
+
+  <style id="electric-tide-shared">
+:root {
+  color-scheme: dark;
+  --background: #040D1B;
+  --surface: #0C1A2C;
+  --surfaceRaised: #162B40;
+  --primary: #00F5B8;
+  --secondary: #58FFD4;
+  --text: #F0FCFF;
+  --textMuted: #8CA5B6;
+  --error: #FF4057;
+  --errorText: #FF8290;
+  --errorBackground: #301522;
+  --errorBorder: #B82E45;
+
+  --font: "Google Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --type-title: clamp(1.75rem, 3.6vw, 2.625rem);
+  --type-section: 1.375rem;
+  --type-heading: 1rem;
+  --type-body: 0.9375rem;
+  --type-label: 0.75rem;
+  --type-metric: clamp(2.25rem, 5vw, 3.125rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --page-width: 1240px;
+  --page-gutter: 32px;
+  --panel-padding: 24px;
+  --radius: 8px;
+  --control-radius: 6px;
+  --control-height: 44px;
+  --transition: 120ms ease-out;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-5); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font: 400 var(--type-body)/1.65 var(--font);
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+button, input, select, textarea, code, pre, kbd, samp { font-family: var(--font); }
+button, input, select, textarea { font-size: inherit; }
+button, input, select, textarea, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--primary); color: var(--background); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+a { color: var(--secondary); text-underline-offset: 3px; }
+a:hover { color: var(--primary); }
+h1, h2, h3, h4, strong, b { font-weight: 600; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; }
+h1 { font-size: var(--type-title); letter-spacing: -0.045em; }
+h2 { font-size: var(--type-section); letter-spacing: -0.025em; }
+h3, h4 { font-size: var(--type-heading); }
+p { margin: 0 0 var(--space-4); }
+.sr-only, .skip-link:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link:focus {
+  position: absolute; top: var(--space-2); left: var(--space-2); z-index: 5;
+  padding: var(--space-3) var(--space-4); background: var(--primary); color: var(--background);
+  border-radius: var(--control-radius);
+}
+.site-container, .site-main {
+  width: min(var(--page-width), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+  min-width: 0;
+}
+.site-main { flex: 1 0 auto; padding-bottom: var(--space-8); }
+.page-header {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-5);
+  padding: var(--space-7) 0 var(--space-6); margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--surfaceRaised);
+}
+.page-header.has-metric { grid-template-columns: minmax(0, 1fr) auto; }
+.eyebrow, .technical-label, .section-meta, .label-text {
+  font-size: var(--type-label); font-weight: 500; line-height: 1.5;
+  text-transform: uppercase; letter-spacing: 0.045em; color: var(--textMuted);
+}
+.eyebrow { color: var(--primary); margin: 0 0 var(--space-3); }
+.page-header h1 { max-width: 100%; color: var(--text); }
+.page-intro {
+  max-width: 90ch; margin: var(--space-4) 0 0;
+  color: var(--textMuted); line-height: 1.65;
+}
+.panel {
+  min-width: 0; padding: var(--panel-padding); background: var(--surface);
+  border: 1px solid var(--surfaceRaised); border-radius: var(--radius);
+}
+.panel-header { margin-bottom: var(--space-5); }
+.panel-header > :last-child { margin-bottom: 0; }
+.section-title { color: var(--text); font-size: var(--type-section); }
+.section-description { color: var(--textMuted); margin: var(--space-2) 0 0; }
+button, .button {
+  display: inline-flex; justify-content: center; align-items: center; gap: var(--space-2);
+  min-height: var(--control-height); padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--primary); border-radius: var(--control-radius);
+  background: var(--primary); color: var(--background); font-weight: 600;
+  font-size: var(--type-label); line-height: 1.4; text-align: center; cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+button:hover, .button:hover { background: var(--secondary); border-color: var(--secondary); color: var(--background); }
+button.secondary, .button.secondary, .control-button {
+  background: var(--surfaceRaised); border-color: var(--textMuted); color: var(--text);
+}
+button.secondary:hover, .button.secondary:hover, .control-button:hover {
+  background: var(--surfaceRaised); border-color: var(--primary); color: var(--primary);
+}
+button.ghost { background: transparent; border-color: transparent; color: var(--textMuted); }
+button.ghost:hover { background: var(--surfaceRaised); border-color: var(--surfaceRaised); color: var(--text); }
+button:disabled, button:disabled:hover {
+  background: var(--surface); border-color: var(--surfaceRaised); color: var(--textMuted); cursor: not-allowed;
+}
+input:not([type="checkbox"]), textarea, select {
+  min-height: var(--control-height); width: 100%; min-width: 0; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--textMuted); border-radius: var(--control-radius);
+  background: var(--background); color: var(--text); caret-color: var(--primary); font-weight: 400;
+  transition: border-color var(--transition);
+}
+input:not([type="checkbox"]):hover, textarea:hover, select:hover { border-color: var(--secondary); }
+input:not([type="checkbox"]):focus, textarea:focus, select:focus { border-color: var(--primary); }
+input::placeholder, textarea::placeholder { color: var(--textMuted); opacity: 1; }
+input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+code, pre { font-size: var(--type-label); overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; }
+.error-panel {
+  border: 1px solid var(--errorBorder); border-left: 3px solid var(--error);
+  background: var(--errorBackground); color: var(--errorText); border-radius: var(--control-radius);
+}
+.table-wrap { max-width: 100%; overflow-x: auto; scrollbar-color: var(--textMuted) var(--surface); scrollbar-width: thin; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--surfaceRaised); text-align: left; vertical-align: top; }
+th { background: var(--surfaceRaised); color: var(--textMuted); font-size: var(--type-label); font-weight: 600; }
+.site-footer { border-top: 1px solid var(--surfaceRaised); }
+.site-footer .site-container {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding-block: var(--space-5); font-size: var(--type-label); color: var(--textMuted);
+}
+.site-footer a { color: var(--textMuted); white-space: nowrap; }
+.site-footer a:hover { color: var(--primary); }
+@media (max-width: 900px) {
+  :root { --page-gutter: 24px; --panel-padding: 20px; }
+}
+@media (max-width: 640px) {
+  :root { --page-gutter: 16px; --panel-padding: 16px; --type-section: 1.1875rem; }
+  .page-header, .page-header.has-metric { grid-template-columns: 1fr; padding: var(--space-6) 0 var(--space-5); margin-bottom: var(--space-5); }
+  .site-main { padding-bottom: var(--space-7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+  </style>
+  <style id="page-styles">
+.overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }
+.overview-card { border-top: 2px solid var(--primary); }
+.overview-card h2 { font-size: var(--type-heading); margin-bottom: var(--space-3); }
+.overview-card p { color: var(--textMuted); margin: 0; }
+.layout { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.content { min-width: 0; }
+.toc { position: sticky; top: var(--space-5); }
+.toc h2 { font-size: var(--type-label); text-transform: uppercase; letter-spacing: 0.045em; color: var(--textMuted); margin-bottom: var(--space-4); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li + li { margin-top: var(--space-1); }
+.toc a { display: block; padding: var(--space-2) var(--space-3); border-left: 2px solid transparent; border-radius: var(--control-radius); color: var(--text); font-size: var(--type-label); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { border-left-color: var(--primary); background: var(--surfaceRaised); color: var(--primary); }
+.content > section { margin-bottom: var(--space-5); scroll-margin-top: var(--space-5); }
+.content > section:last-child { margin-bottom: 0; }
+.content > section > h2 { margin-bottom: var(--space-3); color: var(--text); }
+.section-summary { max-width: 80ch; color: var(--textMuted); margin: 0 0 var(--space-6); }
+.content h3 { font-size: 1.125rem; color: var(--text); }
+.content h4 { margin: var(--space-5) 0 var(--space-3); color: var(--text); }
+.content p:last-child { margin-bottom: 0; }
+.content ul, .content ol { padding-left: var(--space-5); margin: var(--space-3) 0 var(--space-4); }
+.content li + li { margin-top: var(--space-2); }
+.content li::marker { color: var(--primary); }
+.task-card { border-top: 1px solid var(--surfaceRaised); margin-top: var(--space-6); padding-top: var(--space-5); scroll-margin-top: var(--space-5); }
+.task-card h3 { margin-bottom: var(--space-4); }
+.tag-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 var(--space-5); }
+.tag { display: inline-block; padding: var(--space-1) var(--space-2); background: var(--surfaceRaised); border: 1px solid var(--surfaceRaised); border-radius: var(--control-radius); color: var(--secondary); font-size: var(--type-label); font-weight: 400; line-height: 1.5; vertical-align: middle; letter-spacing: 0; }
+.two-col, .address-grid, .resource-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; margin: var(--space-4) 0; }
+.mini-panel, .address-card, .resource-group { min-width: 0; padding: var(--space-4); background: var(--background); border: 1px solid var(--surfaceRaised); border-radius: var(--control-radius); }
+.mini-panel h3, .mini-panel h4, .resource-group h4 { margin: 0 0 var(--space-3); }
+.mini-panel ul:last-child { margin-bottom: 0; }
+.callout { margin: var(--space-5) 0; padding: var(--space-4); border: 1px solid var(--surfaceRaised); border-left: 3px solid var(--primary); border-radius: var(--control-radius); background: var(--surfaceRaised); }
+.callout h4 { margin: 0 0 var(--space-3); color: var(--secondary); }
+.callout ul:last-child { margin-bottom: 0; }
+.callout.warning { color: var(--errorText); background: var(--errorBackground); border-color: var(--errorBorder); border-left-color: var(--error); }
+.callout.warning h4, .callout.warning a { color: var(--errorText); }
+.callout.warning h4::before { content: "[!] "; color: var(--error); }
+.callout.warning li::marker { color: var(--error); }
+code, .inline-code { padding: 2px 4px; color: var(--secondary); background: var(--surfaceRaised); border-radius: 3px; }
+.template-box, .quote-box { margin: var(--space-4) 0; padding: var(--space-4); border: 1px solid var(--surfaceRaised); border-radius: var(--control-radius); background: var(--background); }
+pre { margin: 0; color: var(--text); line-height: 1.75; }
+.table-wrap { margin: var(--space-5) 0; border: 1px solid var(--surfaceRaised); border-radius: var(--control-radius); }
+.table-wrap table { min-width: 620px; }
+caption { padding: var(--space-4); text-align: left; color: var(--text); font-weight: 600; }
+.table-wrap tr:last-child td { border-bottom: 0; }
+.table-wrap tbody tr:hover { background: var(--surfaceRaised); }
+.resource-group-wide { grid-column: 1 / -1; }
+.content .resource-tree, .content .resource-tree ul { list-style: none; padding: 0; margin: 0; }
+.content .resource-tree ul { margin: var(--space-3) 0 0 var(--space-1); padding-left: var(--space-3); border-left: 1px solid var(--surfaceRaised); }
+.resource-tree li { margin-top: var(--space-3); }
+.link-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.link-item { display: block; padding: var(--space-3); color: var(--secondary); border: 1px solid var(--surfaceRaised); border-radius: var(--control-radius); text-decoration: none; }
+.link-item:hover { background: var(--surfaceRaised); border-color: var(--primary); }
+.address-card strong { color: var(--text); }
+@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .toc { position: static; } .toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .overview-grid { grid-template-columns: 1fr; gap: var(--space-3); } }
+@media (max-width: 640px) { .two-col, .address-grid, .resource-layout, .link-grid, .toc ol { grid-template-columns: 1fr; } .resource-group-wide { grid-column: auto; } .content > section { margin-bottom: var(--space-4); } .table-wrap table { min-width: 620px; } }
+@media print {
+  :root { color-scheme: light; --background: #FFFFFF; --surface: #FFFFFF; --surfaceRaised: #E6E6E6; --primary: #000000; --secondary: #000000; --text: #000000; --textMuted: #444444; --error: #000000; --errorText: #000000; --errorBackground: #F2F2F2; --errorBorder: #888888; }
+  body { display: block; font-size: 10pt; }
+  .site-main { width: 100%; padding: 0; }
+  .page-header { padding: 0 0 16px; margin-bottom: 16px; }
+  .layout { display: block; }
+  .panel { border: 0; padding: 0; }
+  .overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .overview-card { padding: 8px; border: 1px solid var(--surfaceRaised); }
+  .content > section { margin-bottom: 24px; }
+  .mini-panel, .callout, .address-card, .template-box, .quote-box { break-inside: avoid; }
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; font-size: 9pt; }
+  th, td { padding: 6px; }
+  a { color: #000000; }
+}
+  </style>
+</head>
+
+<body id="page-top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="site-main" id="main-content" tabindex="-1">
+    <header class="page-header" id="top">
+      <div class="page-header-copy">
+        <p class="eyebrow">DEMO / EXAMPLE ORGANIZATION / PEOPLE SERVICES</p>
+        <h1>Employee Onboarding Guide</h1>
+        <p class="page-intro subtitle">A sample reference for employee access, equipment, forms, orientation, profile updates, and internal resources. All procedures, contacts, and links are fictional.</p>
+      </div>
+    </header>
+    <div class="overview-grid" aria-label="Onboarding timeline overview">
+      <article class="panel overview-card">
+        <h2>1. Prior to Start Date</h2>
+        <p>Create a sample employee profile, request equipment, and prepare access before the start date.</p>
+      </article>
+      <article class="panel overview-card">
+        <h2>2. First Week on Duty</h2>
+        <p>Complete the example forms, check system access, and review team communication channels.</p>
+      </article>
+      <article class="panel overview-card">
+        <h2>3. Employee Information</h2>
+        <p>Review sample orientation topics, profile settings, email signature templates, and resource links.</p>
+      </article>
+    </div>
+    <div class="layout">
+      <nav class="panel toc" aria-label="Table of contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#prior-to-start">Prior to Start Date</a></li>
+          <li><a href="#profile-registration">Profile Registration</a></li>
+          <li><a href="#equipment-onboarding">Equipment and Access</a></li>
+          <li><a href="#phone-setup">Phone Setup</a></li>
+          <li><a href="#first-week">First Week on Duty</a></li>
+          <li><a href="#employee-info">Information for Employees</a></li>
+          <li><a href="#signature-block">Email Signature Block</a></li>
+          <li><a href="#useful-links">Useful Links</a></li>
+          <li><a href="#about-example">About the Organization</a></li>
+        </ol>
+      </nav>
+      <div class="content">
+        <section class="panel" id="prior-to-start">
+          <h2>Prior to Start Date <span class="tag">Example timeline</span></h2>
+          <p class="section-summary">Use these simulated steps to prepare an employee profile and request sample resources.</p>
+          <article class="task-card" id="profile-registration">
+            <h3>Employee Profile Registration</h3>
+            <div class="tag-row">
+              <span class="tag">System: Profile Portal</span>
+              <span class="tag">Review: Team lead</span>
+              <span class="tag">Target: Ready</span>
+            </div>
+            <div class="two-col">
+              <div class="mini-panel">
+                <h4>Related document</h4>
+                <p><code>Demo Workspace\Onboarding\Forms\</code></p>
+                <ul><li>Sample Profile Form</li><li>Example Access Request</li></ul>
+              </div>
+              <div class="mini-panel">
+                <h4>Sample employee details</h4>
+                <ul>
+                  <li>Name: Alex Example</li>
+                  <li>Employee ID: DEMO-001</li>
+                  <li>Email: alex@example.invalid</li>
+                  <li>Role: Project Coordinator</li>
+                  <li>Team: Project Planning</li>
+                  <li>Start date: 2030-01-14</li>
+                </ul>
+              </div>
+            </div>
+            <h4>Example process</h4>
+            <ol>
+              <li>Open the sample <a href="https://profile.example.invalid">Profile Portal</a>.</li>
+              <li>Select <strong>New Profile</strong>.</li>
+              <li>Enter the fictional details from the example above.</li>
+              <li>Select the sample team and role.</li>
+              <li>Set the request status to <strong>Ready for Review</strong>.</li>
+              <li>Record the sample request number: <code>REQ-DEMO-001</code>.</li>
+            </ol>
+            <div class="callout">
+              <h4>Notes</h4>
+              <ul>
+                <li>Use the same fictional employee ID on all example forms.</li>
+                <li>For the sample review, use the role mailbox <a href="mailto:people-services@example.invalid">People Services</a>.</li>
+                <li>Do not enter personal information in this demo.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="task-card" id="equipment-onboarding">
+            <h3>Equipment and Access Request</h3>
+            <div class="tag-row">
+              <span class="tag">System: Service Portal</span>
+              <span class="tag">Type: Sample request</span>
+            </div>
+            <div class="two-col">
+              <div class="mini-panel">
+                <h4>Request items</h4>
+                <ul><li>Sample laptop and accessories</li><li>Demo account</li><li>Project workspace access</li><li>Example team mailbox</li><li>Training resources</li></ul>
+              </div>
+              <div class="mini-panel">
+                <h4>Related documents</h4>
+                <p><code>Demo Workspace\Onboarding\Equipment\</code></p>
+                <ul><li>Sample Equipment Form</li><li>Demo Workspace Checklist</li></ul>
+              </div>
+            </div>
+            <h4>Example process</h4>
+            <ol>
+              <li>Open the sample <a href="https://service.example.invalid">Service Portal</a>.</li>
+              <li>Select <strong>New Request</strong> and choose <strong>Employee Setup</strong>.</li>
+              <li>Enter the fictional employee ID.</li>
+              <li>Select the sample equipment and access items.</li>
+              <li>Enter the example request text below.</li>
+            </ol>
+            <div class="template-box" aria-label="Sample request template"><pre>DEMO - Equipment and access request
+Employee: Alex Example
+Employee ID: DEMO-001
+Team: Project Planning
+Items: Sample laptop and demo workspace access</pre></div>
+          </article>
+          <article class="task-card" id="phone-setup">
+            <h3>Phone Setup</h3>
+            <div class="tag-row"><span class="tag">System: Service Portal</span><span class="tag">Type: Communication</span></div>
+            <h4>Example process</h4>
+            <ol>
+              <li>Open the sample service portal.</li>
+              <li>Select <strong>Communication Setup</strong>.</li>
+              <li>Enter the sample employee ID and contact details.</li>
+              <li>Record the requested service in the example form.</li>
+            </ol>
+            <div class="template-box"><pre>DEMO - Phone setup
+Employee: Alex Example
+Extension: 0101
+Sample contact number: 202-555-0142</pre></div>
+            <div class="callout warning"><h4>Demonstration only</h4><p>These addresses, telephone numbers, and service links are fictional. Do not submit a real service request or use actual employee data.</p></div>
+          </article>
+        </section>
+        <section class="panel" id="first-week">
+          <h2>First Week on Duty</h2>
+          <p class="section-summary">Review the example forms and confirm that the fictional employee can use the sample resources.</p>
+          <div class="callout"><h4>Example forms location</h4><p><code>Demo Workspace\Onboarding\Forms\</code></p></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Sample first-week checklist">
+            <table>
+              <caption>Sample first-week access and setup checklist</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Action</th><th scope="col">Sample contact</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Welcome form</strong></td><td>Review the fictional employee profile.</td><td><a href="mailto:people-services@example.invalid">People Services</a></td></tr>
+                <tr><td><strong>Work schedule</strong></td><td>Review the sample schedule.</td><td><a href="mailto:schedule-support@example.invalid">Schedule Support</a></td></tr>
+                <tr><td><strong>Equipment receipt</strong></td><td>Check the sample equipment list.</td><td><a href="mailto:equipment-requests@example.invalid">Equipment Requests</a></td></tr>
+                <tr><td><strong>Workspace access</strong></td><td>Review the demo access list.</td><td><a href="mailto:access-support@example.invalid">Access Support</a></td></tr>
+                <tr><td><strong>Learning portal</strong></td><td>Review the example training plan.</td><td><a href="mailto:training-help@example.invalid">Training Help</a></td></tr>
+                <tr><td><strong>Project workspace</strong></td><td>Check the example project folders.</td><td><a href="mailto:project-support@example.invalid">Project Support</a></td></tr>
+                <tr><td><strong>Travel profile</strong></td><td>Review the sample travel form.</td><td><a href="mailto:travel-desk@example.invalid">Travel Desk</a></td></tr>
+                <tr><td><strong>Team mailbox</strong></td><td>Check the sample mailbox list.</td><td><a href="mailto:team-announcements@example.invalid">Team Announcements</a></td></tr>
+                <tr><td><strong>Facilities information</strong></td><td>Review the fictional work location.</td><td><a href="mailto:facilities-desk@example.invalid">Facilities Desk</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="two-col">
+            <div class="mini-panel">
+              <h3>Sample profile fields</h3>
+              <ul><li>Demo employee ID</li><li>Fictional name</li><li>Sample email address</li><li>Example job title</li><li>Sample team</li><li>Example work location</li></ul>
+            </div>
+            <div class="mini-panel">
+              <h3>Example communication groups</h3>
+              <ul><li><a href="mailto:project-support@example.invalid">Project Support</a></li><li><a href="mailto:team-announcements@example.invalid">Team Announcements</a></li></ul>
+            </div>
+          </div>
+        </section>
+        <section class="panel" id="employee-info">
+          <h2>Information for Employees</h2>
+          <p class="section-summary">Use this section to demonstrate employee-facing instructions and reference materials.</p>
+          <article class="task-card" id="orientation">
+            <h3>Employee Orientation</h3>
+            <p>Review the following example topics during the demonstration.</p>
+            <div class="two-col">
+              <div class="mini-panel"><h4>Welcome Session</h4><p><a href="https://learning.example.invalid/welcome">Sample welcome module</a></p><p><strong>When:</strong> During the example first week.</p></div>
+              <div class="mini-panel"><h4>Workspace Basics</h4><p><a href="https://learning.example.invalid/workspace">Sample workspace module</a></p><p><strong>When:</strong> Before using the practice workspace.</p></div>
+            </div>
+            <div class="callout warning"><h4>Sample training</h4><p>These links do not open a live training system. The examples do not represent actual training requirements.</p></div>
+          </article>
+          <article class="task-card" id="signature-block">
+            <h3>Email Signature Block</h3>
+            <p>Use the fictional details below to demonstrate the signature format.</p>
+            <h4>Example format</h4>
+            <div class="quote-box"><pre>{Fictional name}
+{Example job title}
+{Sample team}
+Example Organization
+{Sample work address}
+{Sample phone number}
+{Example email address}</pre></div>
+            <h4>Example</h4>
+            <div class="quote-box"><pre>Alex Example
+Project Coordinator
+Project Planning
+Example Organization
+100 Example Way
+Sample City, XX 00000
+Phone: 202-555-0142
+alex@example.invalid</pre></div>
+            <div class="address-grid">
+              <div class="address-card"><p><strong>Sample Office A</strong></p><p>100 Example Way<br>Sample City, XX 00000</p></div>
+              <div class="address-card"><p><strong>Sample Office B</strong></p><p>200 Demo Lane<br>Test City, XX 00000</p></div>
+            </div>
+          </article>
+          <article class="task-card" id="useful-links">
+            <h3>Useful Links</h3>
+            <p>These reserved example addresses demonstrate how resource links appear. They do not connect to live services.</p>
+            <div class="resource-layout" aria-label="Example links and applications">
+              <div class="resource-group">
+                <h4><a href="https://portal.example.invalid">Example Employee Portal</a></h4>
+                <ul class="resource-tree"><li><a href="https://portal.example.invalid/people">People Services</a><ul><li><a href="https://portal.example.invalid/people/onboarding">Onboarding</a></li><li><a href="https://portal.example.invalid/people/training">Training</a></li><li><a href="https://portal.example.invalid/people/forms">Sample forms</a></li></ul></li></ul>
+              </div>
+              <div class="resource-group">
+                <h4><a href="https://knowledge.example.invalid">Example Knowledge Center</a></h4>
+                <ul class="resource-tree"><li><a href="https://knowledge.example.invalid/workspace">Workspace guide</a></li><li><a href="https://knowledge.example.invalid/policies">Example policies</a></li><li><a href="https://knowledge.example.invalid/help">Help articles</a></li></ul>
+              </div>
+              <div class="resource-group resource-group-wide">
+                <h4>Example Applications and Systems</h4>
+                <div class="link-grid resource-apps">
+                  <a class="link-item" href="https://profile.example.invalid">Profile Portal</a>
+                  <a class="link-item" href="https://service.example.invalid">Service Portal</a>
+                  <a class="link-item" href="https://learning.example.invalid">Learning Portal</a>
+                  <a class="link-item" href="https://projects.example.invalid">Project Center</a>
+                  <a class="link-item" href="https://schedule.example.invalid">Schedule Portal</a>
+                  <a class="link-item" href="https://documents.example.invalid">Document Center</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="task-card" id="about-example">
+            <h3>About the Organization</h3>
+            <p>Example Organization is a fictional company created to demonstrate employee resource tools. It has sample teams for people services, technology, product development, customer services, and general operations.</p>
+            <p>The procedures, addresses, contacts, and organization records are synthetic. They do not describe a real employer, its employees, or its systems.</p>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-container">
+      <span>DEMO / Employee Resources</span>
+      <a href="#page-top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

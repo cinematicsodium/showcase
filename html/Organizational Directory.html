@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEMO | Organizational Directory</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&amp;display=swap">
+
+  <style id="electric-tide-shared">
+:root {
+  color-scheme: dark;
+  --background: #040D1B;
+  --surface: #0C1A2C;
+  --surfaceRaised: #162B40;
+  --primary: #00F5B8;
+  --secondary: #58FFD4;
+  --text: #F0FCFF;
+  --textMuted: #8CA5B6;
+  --error: #FF4057;
+  --errorText: #FF8290;
+  --errorBackground: #301522;
+  --errorBorder: #B82E45;
+
+  --font: "Google Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --type-title: clamp(1.75rem, 3.6vw, 2.625rem);
+  --type-section: 1.375rem;
+  --type-heading: 1rem;
+  --type-body: 0.9375rem;
+  --type-label: 0.75rem;
+  --type-metric: clamp(2.25rem, 5vw, 3.125rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --page-width: 1240px;
+  --page-gutter: 32px;
+  --panel-padding: 24px;
+  --radius: 8px;
+  --control-radius: 6px;
+  --control-height: 44px;
+  --transition: 120ms ease-out;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-5); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font: 400 var(--type-body)/1.65 var(--font);
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+button, input, select, textarea, code, pre, kbd, samp { font-family: var(--font); }
+button, input, select, textarea { font-size: inherit; }
+button, input, select, textarea, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--primary); color: var(--background); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+a { color: var(--secondary); text-underline-offset: 3px; }
+a:hover { color: var(--primary); }
+h1, h2, h3, h4, strong, b { font-weight: 600; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; }
+h1 { font-size: var(--type-title); letter-spacing: -0.045em; }
+h2 { font-size: var(--type-section); letter-spacing: -0.025em; }
+h3, h4 { font-size: var(--type-heading); }
+p { margin: 0 0 var(--space-4); }
+.sr-only, .skip-link:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link:focus {
+  position: absolute; top: var(--space-2); left: var(--space-2); z-index: 5;
+  padding: var(--space-3) var(--space-4); background: var(--primary); color: var(--background);
+  border-radius: var(--control-radius);
+}
+.site-container, .site-main {
+  width: min(var(--page-width), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+  min-width: 0;
+}
+.site-main { flex: 1 0 auto; padding-bottom: var(--space-8); }
+.page-header {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-5);
+  padding: var(--space-7) 0 var(--space-6); margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--surfaceRaised);
+}
+.page-header.has-metric { grid-template-columns: minmax(0, 1fr) auto; }
+.eyebrow, .technical-label, .section-meta, .label-text {
+  font-size: var(--type-label); font-weight: 500; line-height: 1.5;
+  text-transform: uppercase; letter-spacing: 0.045em; color: var(--textMuted);
+}
+.eyebrow { color: var(--primary); margin: 0 0 var(--space-3); }
+.page-header h1 { max-width: 100%; color: var(--text); }
+.page-intro {
+  max-width: 90ch; margin: var(--space-4) 0 0;
+  color: var(--textMuted); line-height: 1.65;
+}
+.panel {
+  min-width: 0; padding: var(--panel-padding); background: var(--surface);
+  border: 1px solid var(--surfaceRaised); border-radius: var(--radius);
+}
+.panel-header { margin-bottom: var(--space-5); }
+.panel-header > :last-child { margin-bottom: 0; }
+.section-title { color: var(--text); font-size: var(--type-section); }
+.section-description { color: var(--textMuted); margin: var(--space-2) 0 0; }
+button, .button {
+  display: inline-flex; justify-content: center; align-items: center; gap: var(--space-2);
+  min-height: var(--control-height); padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--primary); border-radius: var(--control-radius);
+  background: var(--primary); color: var(--background); font-weight: 600;
+  font-size: var(--type-label); line-height: 1.4; text-align: center; cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+button:hover, .button:hover { background: var(--secondary); border-color: var(--secondary); color: var(--background); }
+button.secondary, .button.secondary, .control-button {
+  background: var(--surfaceRaised); border-color: var(--textMuted); color: var(--text);
+}
+button.secondary:hover, .button.secondary:hover, .control-button:hover {
+  background: var(--surfaceRaised); border-color: var(--primary); color: var(--primary);
+}
+button.ghost { background: transparent; border-color: transparent; color: var(--textMuted); }
+button.ghost:hover { background: var(--surfaceRaised); border-color: var(--surfaceRaised); color: var(--text); }
+button:disabled, button:disabled:hover {
+  background: var(--surface); border-color: var(--surfaceRaised); color: var(--textMuted); cursor: not-allowed;
+}
+input:not([type="checkbox"]), textarea, select {
+  min-height: var(--control-height); width: 100%; min-width: 0; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--textMuted); border-radius: var(--control-radius);
+  background: var(--background); color: var(--text); caret-color: var(--primary); font-weight: 400;
+  transition: border-color var(--transition);
+}
+input:not([type="checkbox"]):hover, textarea:hover, select:hover { border-color: var(--secondary); }
+input:not([type="checkbox"]):focus, textarea:focus, select:focus { border-color: var(--primary); }
+input::placeholder, textarea::placeholder { color: var(--textMuted); opacity: 1; }
+input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+code, pre { font-size: var(--type-label); overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; }
+.error-panel {
+  border: 1px solid var(--errorBorder); border-left: 3px solid var(--error);
+  background: var(--errorBackground); color: var(--errorText); border-radius: var(--control-radius);
+}
+.table-wrap { max-width: 100%; overflow-x: auto; scrollbar-color: var(--textMuted) var(--surface); scrollbar-width: thin; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--surfaceRaised); text-align: left; vertical-align: top; }
+th { background: var(--surfaceRaised); color: var(--textMuted); font-size: var(--type-label); font-weight: 600; }
+.site-footer { border-top: 1px solid var(--surfaceRaised); }
+.site-footer .site-container {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding-block: var(--space-5); font-size: var(--type-label); color: var(--textMuted);
+}
+.site-footer a { color: var(--textMuted); white-space: nowrap; }
+.site-footer a:hover { color: var(--primary); }
+@media (max-width: 900px) {
+  :root { --page-gutter: 24px; --panel-padding: 20px; }
+}
+@media (max-width: 640px) {
+  :root { --page-gutter: 16px; --panel-padding: 16px; --type-section: 1.1875rem; }
+  .page-header, .page-header.has-metric { grid-template-columns: 1fr; padding: var(--space-6) 0 var(--space-5); margin-bottom: var(--space-5); }
+  .site-main { padding-bottom: var(--space-7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+  </style>
+  <style id="page-styles">
+.search-panel { margin-bottom: var(--space-5); }
+.search-panel .panel-header { margin-bottom: var(--space-4); }
+.search-panel .panel-header p { color: var(--textMuted); margin: 0; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: stretch; gap: var(--space-2); }
+form input { min-width: 0; }
+#results { width: 100%; min-width: 0; }
+.hit, .miss { margin-top: var(--space-5); }
+.hit { background: var(--surface); border: 1px solid var(--surfaceRaised); border-radius: var(--radius); padding: var(--panel-padding); }
+.hit > b { display: block; color: var(--secondary); font-size: var(--type-label); text-transform: uppercase; letter-spacing: 0.045em; margin-bottom: var(--space-4); }
+.miss { color: var(--errorText); background: var(--errorBackground); border: 1px solid var(--errorBorder); border-left: 3px solid var(--error); padding: var(--space-4); border-radius: var(--control-radius); }
+.miss::before { content: "[NO MATCH] "; color: var(--error); font-weight: 600; }
+.details { table-layout: auto; }
+.details td { padding: var(--space-4); }
+.details tr:last-child td { border-bottom: 0; }
+.hit:not(.all-records) .details td:first-child { width: 30%; color: var(--textMuted); font-size: var(--type-label); text-transform: uppercase; padding-left: 0; }
+.hit:not(.all-records) .details td:last-child { overflow-wrap: anywhere; }
+.hit:not(.all-records) [data-field="code"] { color: var(--primary); font-size: var(--type-section); font-weight: 600; line-height: 1.3; }
+.all-records { width: 100%; overflow-x: auto; scrollbar-color: var(--textMuted) var(--surface); scrollbar-width: thin; }
+.all-records .details { min-width: 720px; }
+.all-records .details th, .all-records .details td { padding: var(--space-3) var(--space-4); }
+.all-records .details td:first-child { color: var(--secondary); }
+.all-records .details td:nth-child(1), .all-records .details td:nth-child(3), .all-records .details td:nth-child(4) { white-space: nowrap; font-size: var(--type-label); }
+.all-records .details td:nth-child(2) { min-width: 240px; }
+.all-records .details tbody tr:hover { background: var(--surfaceRaised); }
+@media (max-width: 640px) {
+  form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  form input { grid-column: 1 / -1; }
+  .hit:not(.all-records) .details, .hit:not(.all-records) .details tbody, .hit:not(.all-records) .details tr, .hit:not(.all-records) .details td { display: block; width: 100%; }
+  .hit:not(.all-records) .details tr { padding: var(--space-3) 0; border-bottom: 1px solid var(--surfaceRaised); }
+  .hit:not(.all-records) .details tr:last-child { border-bottom: 0; }
+  .hit:not(.all-records) .details td, .hit:not(.all-records) .details td:first-child { padding: 0; border: 0; width: 100%; }
+  .hit:not(.all-records) .details td:first-child { margin-bottom: var(--space-1); }
+}
+  </style>
+
+
+</head>
+
+<body id="page-top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="site-main card" id="main-content" tabindex="-1">
+    <header class="page-header">
+      <div class="page-header-copy">
+        <p class="eyebrow">DEMO / EXAMPLE ORGANIZATION / ORGANIZATION INDEX</p>
+        <h1>Organizational Directory</h1>
+        <p class="page-intro">Search a fictional organization by its org code or routing symbol, or view all 298 sample records.</p>
+      </div>
+    </header>
+
+    <section class="panel search-panel" aria-labelledby="search-heading">
+      <header class="panel-header">
+        <h2 class="section-title" id="search-heading">Search directory</h2>
+      </header>
+
+    <form id="find" autocomplete="off">
+      <label for="query" class="sr-only">Search by org code or routing symbol</label>
+      <input id="query" type="text"
+        placeholder="Org code or routing symbol (e.g., D000000001, HR, EX-IT-02, IT-02.1)" required>
+      <button type="submit">Search</button>
+      <button type="button" id="showAll" class="secondary">Show All</button>
+    </form>
+    </section>
+
+    <div id="results" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <span>DEMO / Employee Resources</span>
+      <a href="#page-top">Back to top</a>
+    </div>
+  </footer>
+
+  <template id="hit">
+    <div class="hit">
+      <b>Search Result</b>
+      <table class="details">
+        <tbody>
+          <tr>
+            <td>Org Code</td>
+            <td data-field="code"></td>
+          </tr>
+          <tr>
+            <td>Org Code Title</td>
+            <td data-field="title"></td>
+          </tr>
+          <tr>
+            <td>Routing Symbol</td>
+            <td data-field="symbol"></td>
+          </tr>
+          <tr>
+            <td>First-Level Organization</td>
+            <td data-field="org"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+
+  <template id="miss">
+    <div class="miss">No matching records found.</div>
+  </template>
+
+  <template id="all">
+    <div class="hit all-records" tabindex="0" role="region" aria-label="All directory records">
+      <b>All Records</b>
+      <table class="details">
+        <thead>
+          <tr>
+            <th>Org Code</th>
+            <th>Title</th>
+            <th>Routing Symbol</th>
+            <th>Organization</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </template>
+
+  <script>
+    const CODE_PATTERN = /\bD[A-Z0-9]{9}\b/;
+    const RECORDS = [
+      {
+        "code": "D000000001",
+        "org": "EX-00",
+        "symbol": "EX-00",
+        "title": "EXAMPLE ORGANIZATION"
+      },
+      {
+        "code": "D000000002",
+        "org": "EX-HR",
+        "symbol": "EX-HR",
+        "title": "PEOPLE SERVICES"
+      },
+      {
+        "code": "D000000003",
+        "org": "EX-HR",
+        "symbol": "EX-HR-01",
+        "title": "RECRUITMENT"
+      },
+      {
+        "code": "D000000004",
+        "org": "EX-HR",
+        "symbol": "EX-HR-01.1",
+        "title": "RECRUITMENT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000005",
+        "org": "EX-HR",
+        "symbol": "EX-HR-01.2",
+        "title": "RECRUITMENT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000006",
+        "org": "EX-HR",
+        "symbol": "EX-HR-01.3",
+        "title": "RECRUITMENT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000007",
+        "org": "EX-HR",
+        "symbol": "EX-HR-02",
+        "title": "EMPLOYEE SUPPORT"
+      },
+      {
+        "code": "D000000008",
+        "org": "EX-HR",
+        "symbol": "EX-HR-02.1",
+        "title": "EMPLOYEE SUPPORT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000009",
+        "org": "EX-HR",
+        "symbol": "EX-HR-02.2",
+        "title": "EMPLOYEE SUPPORT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000010",
+        "org": "EX-HR",
+        "symbol": "EX-HR-02.3",
+        "title": "EMPLOYEE SUPPORT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000011",
+        "org": "EX-HR",
+        "symbol": "EX-HR-03",
+        "title": "TRAINING"
+      },
+      {
+        "code": "D000000012",
+        "org": "EX-HR",
+        "symbol": "EX-HR-03.1",
+        "title": "TRAINING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000013",
+        "org": "EX-HR",
+        "symbol": "EX-HR-03.2",
+        "title": "TRAINING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000014",
+        "org": "EX-HR",
+        "symbol": "EX-HR-03.3",
+        "title": "TRAINING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000015",
+        "org": "EX-HR",
+        "symbol": "EX-HR-04",
+        "title": "WORKPLACE PROGRAMS"
+      },
+      {
+        "code": "D000000016",
+        "org": "EX-HR",
+        "symbol": "EX-HR-04.1",
+        "title": "WORKPLACE PROGRAMS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000017",
+        "org": "EX-HR",
+        "symbol": "EX-HR-04.2",
+        "title": "WORKPLACE PROGRAMS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000018",
+        "org": "EX-HR",
+        "symbol": "EX-HR-04.3",
+        "title": "WORKPLACE PROGRAMS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000019",
+        "org": "EX-HR",
+        "symbol": "EX-HR-05",
+        "title": "BENEFITS"
+      },
+      {
+        "code": "D000000020",
+        "org": "EX-HR",
+        "symbol": "EX-HR-05.1",
+        "title": "BENEFITS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000021",
+        "org": "EX-HR",
+        "symbol": "EX-HR-05.2",
+        "title": "BENEFITS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000022",
+        "org": "EX-HR",
+        "symbol": "EX-HR-05.3",
+        "title": "BENEFITS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000023",
+        "org": "EX-HR",
+        "symbol": "EX-HR-06",
+        "title": "CULTURE"
+      },
+      {
+        "code": "D000000024",
+        "org": "EX-HR",
+        "symbol": "EX-HR-06.1",
+        "title": "CULTURE - PLANNING TEAM"
+      },
+      {
+        "code": "D000000025",
+        "org": "EX-HR",
+        "symbol": "EX-HR-06.2",
+        "title": "CULTURE - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000026",
+        "org": "EX-HR",
+        "symbol": "EX-HR-06.3",
+        "title": "CULTURE - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000027",
+        "org": "EX-HR",
+        "symbol": "EX-HR-07",
+        "title": "STAFF PLANNING"
+      },
+      {
+        "code": "D000000028",
+        "org": "EX-HR",
+        "symbol": "EX-HR-07.1",
+        "title": "STAFF PLANNING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000029",
+        "org": "EX-HR",
+        "symbol": "EX-HR-07.2",
+        "title": "STAFF PLANNING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000030",
+        "org": "EX-HR",
+        "symbol": "EX-HR-07.3",
+        "title": "STAFF PLANNING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000031",
+        "org": "EX-HR",
+        "symbol": "EX-HR-08",
+        "title": "PEOPLE ANALYTICS"
+      },
+      {
+        "code": "D000000032",
+        "org": "EX-HR",
+        "symbol": "EX-HR-08.1",
+        "title": "PEOPLE ANALYTICS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000033",
+        "org": "EX-HR",
+        "symbol": "EX-HR-08.2",
+        "title": "PEOPLE ANALYTICS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000034",
+        "org": "EX-HR",
+        "symbol": "EX-HR-08.3",
+        "title": "PEOPLE ANALYTICS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000035",
+        "org": "EX-IT",
+        "symbol": "EX-IT",
+        "title": "TECHNOLOGY"
+      },
+      {
+        "code": "D000000036",
+        "org": "EX-IT",
+        "symbol": "EX-IT-01",
+        "title": "SERVICE DESK"
+      },
+      {
+        "code": "D000000037",
+        "org": "EX-IT",
+        "symbol": "EX-IT-01.1",
+        "title": "SERVICE DESK - PLANNING TEAM"
+      },
+      {
+        "code": "D000000038",
+        "org": "EX-IT",
+        "symbol": "EX-IT-01.2",
+        "title": "SERVICE DESK - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000039",
+        "org": "EX-IT",
+        "symbol": "EX-IT-01.3",
+        "title": "SERVICE DESK - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000040",
+        "org": "EX-IT",
+        "symbol": "EX-IT-02",
+        "title": "SOFTWARE DELIVERY"
+      },
+      {
+        "code": "D000000041",
+        "org": "EX-IT",
+        "symbol": "EX-IT-02.1",
+        "title": "SOFTWARE DELIVERY - PLANNING TEAM"
+      },
+      {
+        "code": "D000000042",
+        "org": "EX-IT",
+        "symbol": "EX-IT-02.2",
+        "title": "SOFTWARE DELIVERY - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000043",
+        "org": "EX-IT",
+        "symbol": "EX-IT-02.3",
+        "title": "SOFTWARE DELIVERY - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000044",
+        "org": "EX-IT",
+        "symbol": "EX-IT-03",
+        "title": "DATA SERVICES"
+      },
+      {
+        "code": "D000000045",
+        "org": "EX-IT",
+        "symbol": "EX-IT-03.1",
+        "title": "DATA SERVICES - PLANNING TEAM"
+      },
+      {
+        "code": "D000000046",
+        "org": "EX-IT",
+        "symbol": "EX-IT-03.2",
+        "title": "DATA SERVICES - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000047",
+        "org": "EX-IT",
+        "symbol": "EX-IT-03.3",
+        "title": "DATA SERVICES - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000048",
+        "org": "EX-IT",
+        "symbol": "EX-IT-04",
+        "title": "INFRASTRUCTURE"
+      },
+      {
+        "code": "D000000049",
+        "org": "EX-IT",
+        "symbol": "EX-IT-04.1",
+        "title": "INFRASTRUCTURE - PLANNING TEAM"
+      },
+      {
+        "code": "D000000050",
+        "org": "EX-IT",
+        "symbol": "EX-IT-04.2",
+        "title": "INFRASTRUCTURE - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000051",
+        "org": "EX-IT",
+        "symbol": "EX-IT-04.3",
+        "title": "INFRASTRUCTURE - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000052",
+        "org": "EX-IT",
+        "symbol": "EX-IT-05",
+        "title": "APPLICATION SUPPORT"
+      },
+      {
+        "code": "D000000053",
+        "org": "EX-IT",
+        "symbol": "EX-IT-05.1",
+        "title": "APPLICATION SUPPORT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000054",
+        "org": "EX-IT",
+        "symbol": "EX-IT-05.2",
+        "title": "APPLICATION SUPPORT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000055",
+        "org": "EX-IT",
+        "symbol": "EX-IT-05.3",
+        "title": "APPLICATION SUPPORT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000056",
+        "org": "EX-IT",
+        "symbol": "EX-IT-06",
+        "title": "DEVICE SERVICES"
+      },
+      {
+        "code": "D000000057",
+        "org": "EX-IT",
+        "symbol": "EX-IT-06.1",
+        "title": "DEVICE SERVICES - PLANNING TEAM"
+      },
+      {
+        "code": "D000000058",
+        "org": "EX-IT",
+        "symbol": "EX-IT-06.2",
+        "title": "DEVICE SERVICES - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000059",
+        "org": "EX-IT",
+        "symbol": "EX-IT-06.3",
+        "title": "DEVICE SERVICES - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000060",
+        "org": "EX-IT",
+        "symbol": "EX-IT-07",
+        "title": "TESTING"
+      },
+      {
+        "code": "D000000061",
+        "org": "EX-IT",
+        "symbol": "EX-IT-07.1",
+        "title": "TESTING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000062",
+        "org": "EX-IT",
+        "symbol": "EX-IT-07.2",
+        "title": "TESTING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000063",
+        "org": "EX-IT",
+        "symbol": "EX-IT-07.3",
+        "title": "TESTING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000064",
+        "org": "EX-IT",
+        "symbol": "EX-IT-08",
+        "title": "TECHNICAL TRAINING"
+      },
+      {
+        "code": "D000000065",
+        "org": "EX-IT",
+        "symbol": "EX-IT-08.1",
+        "title": "TECHNICAL TRAINING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000066",
+        "org": "EX-IT",
+        "symbol": "EX-IT-08.2",
+        "title": "TECHNICAL TRAINING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000067",
+        "org": "EX-IT",
+        "symbol": "EX-IT-08.3",
+        "title": "TECHNICAL TRAINING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000068",
+        "org": "EX-FN",
+        "symbol": "EX-FN",
+        "title": "FINANCE"
+      },
+      {
+        "code": "D000000069",
+        "org": "EX-FN",
+        "symbol": "EX-FN-01",
+        "title": "ACCOUNTING"
+      },
+      {
+        "code": "D000000070",
+        "org": "EX-FN",
+        "symbol": "EX-FN-01.1",
+        "title": "ACCOUNTING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000071",
+        "org": "EX-FN",
+        "symbol": "EX-FN-01.2",
+        "title": "ACCOUNTING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000072",
+        "org": "EX-FN",
+        "symbol": "EX-FN-01.3",
+        "title": "ACCOUNTING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000073",
+        "org": "EX-FN",
+        "symbol": "EX-FN-02",
+        "title": "BUDGET PLANNING"
+      },
+      {
+        "code": "D000000074",
+        "org": "EX-FN",
+        "symbol": "EX-FN-02.1",
+        "title": "BUDGET PLANNING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000075",
+        "org": "EX-FN",
+        "symbol": "EX-FN-02.2",
+        "title": "BUDGET PLANNING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000076",
+        "org": "EX-FN",
+        "symbol": "EX-FN-02.3",
+        "title": "BUDGET PLANNING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000077",
+        "org": "EX-FN",
+        "symbol": "EX-FN-03",
+        "title": "PURCHASING"
+      },
+      {
+        "code": "D000000078",
+        "org": "EX-FN",
+        "symbol": "EX-FN-03.1",
+        "title": "PURCHASING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000079",
+        "org": "EX-FN",
+        "symbol": "EX-FN-03.2",
+        "title": "PURCHASING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000080",
+        "org": "EX-FN",
+        "symbol": "EX-FN-03.3",
+        "title": "PURCHASING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000081",
+        "org": "EX-FN",
+        "symbol": "EX-FN-04",
+        "title": "BILLING"
+      },
+      {
+        "code": "D000000082",
+        "org": "EX-FN",
+        "symbol": "EX-FN-04.1",
+        "title": "BILLING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000083",
+        "org": "EX-FN",
+        "symbol": "EX-FN-04.2",
+        "title": "BILLING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000084",
+        "org": "EX-FN",
+        "symbol": "EX-FN-04.3",
+        "title": "BILLING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000085",
+        "org": "EX-FN",
+        "symbol": "EX-FN-05",
+        "title": "EXPENSE REVIEW"
+      },
+      {
+        "code": "D000000086",
+        "org": "EX-FN",
+        "symbol": "EX-FN-05.1",
+        "title": "EXPENSE REVIEW - PLANNING TEAM"
+      },
+      {
+        "code": "D000000087",
+        "org": "EX-FN",
+        "symbol": "EX-FN-05.2",
+        "title": "EXPENSE REVIEW - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000088",
+        "org": "EX-FN",
+        "symbol": "EX-FN-05.3",
+        "title": "EXPENSE REVIEW - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000089",
+        "org": "EX-FN",
+        "symbol": "EX-FN-06",
+        "title": "FINANCIAL REPORTING"
+      },
+      {
+        "code": "D000000090",
+        "org": "EX-FN",
+        "symbol": "EX-FN-06.1",
+        "title": "FINANCIAL REPORTING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000091",
+        "org": "EX-FN",
+        "symbol": "EX-FN-06.2",
+        "title": "FINANCIAL REPORTING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000092",
+        "org": "EX-FN",
+        "symbol": "EX-FN-06.3",
+        "title": "FINANCIAL REPORTING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000093",
+        "org": "EX-FN",
+        "symbol": "EX-FN-07",
+        "title": "PAYROLL"
+      },
+      {
+        "code": "D000000094",
+        "org": "EX-FN",
+        "symbol": "EX-FN-07.1",
+        "title": "PAYROLL - PLANNING TEAM"
+      },
+      {
+        "code": "D000000095",
+        "org": "EX-FN",
+        "symbol": "EX-FN-07.2",
+        "title": "PAYROLL - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000096",
+        "org": "EX-FN",
+        "symbol": "EX-FN-07.3",
+        "title": "PAYROLL - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000097",
+        "org": "EX-FN",
+        "symbol": "EX-FN-08",
+        "title": "COST ANALYSIS"
+      },
+      {
+        "code": "D000000098",
+        "org": "EX-FN",
+        "symbol": "EX-FN-08.1",
+        "title": "COST ANALYSIS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000099",
+        "org": "EX-FN",
+        "symbol": "EX-FN-08.2",
+        "title": "COST ANALYSIS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000100",
+        "org": "EX-FN",
+        "symbol": "EX-FN-08.3",
+        "title": "COST ANALYSIS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000101",
+        "org": "EX-PD",
+        "symbol": "EX-PD",
+        "title": "PRODUCT DEVELOPMENT"
+      },
+      {
+        "code": "D000000102",
+        "org": "EX-PD",
+        "symbol": "EX-PD-01",
+        "title": "CONCEPT DESIGN"
+      },
+      {
+        "code": "D000000103",
+        "org": "EX-PD",
+        "symbol": "EX-PD-01.1",
+        "title": "CONCEPT DESIGN - PLANNING TEAM"
+      },
+      {
+        "code": "D000000104",
+        "org": "EX-PD",
+        "symbol": "EX-PD-01.2",
+        "title": "CONCEPT DESIGN - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000105",
+        "org": "EX-PD",
+        "symbol": "EX-PD-01.3",
+        "title": "CONCEPT DESIGN - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000106",
+        "org": "EX-PD",
+        "symbol": "EX-PD-02",
+        "title": "PROTOTYPE LAB"
+      },
+      {
+        "code": "D000000107",
+        "org": "EX-PD",
+        "symbol": "EX-PD-02.1",
+        "title": "PROTOTYPE LAB - PLANNING TEAM"
+      },
+      {
+        "code": "D000000108",
+        "org": "EX-PD",
+        "symbol": "EX-PD-02.2",
+        "title": "PROTOTYPE LAB - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000109",
+        "org": "EX-PD",
+        "symbol": "EX-PD-02.3",
+        "title": "PROTOTYPE LAB - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000110",
+        "org": "EX-PD",
+        "symbol": "EX-PD-03",
+        "title": "PRODUCT PLANNING"
+      },
+      {
+        "code": "D000000111",
+        "org": "EX-PD",
+        "symbol": "EX-PD-03.1",
+        "title": "PRODUCT PLANNING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000112",
+        "org": "EX-PD",
+        "symbol": "EX-PD-03.2",
+        "title": "PRODUCT PLANNING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000113",
+        "org": "EX-PD",
+        "symbol": "EX-PD-03.3",
+        "title": "PRODUCT PLANNING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000114",
+        "org": "EX-PD",
+        "symbol": "EX-PD-04",
+        "title": "USER RESEARCH"
+      },
+      {
+        "code": "D000000115",
+        "org": "EX-PD",
+        "symbol": "EX-PD-04.1",
+        "title": "USER RESEARCH - PLANNING TEAM"
+      },
+      {
+        "code": "D000000116",
+        "org": "EX-PD",
+        "symbol": "EX-PD-04.2",
+        "title": "USER RESEARCH - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000117",
+        "org": "EX-PD",
+        "symbol": "EX-PD-04.3",
+        "title": "USER RESEARCH - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000118",
+        "org": "EX-PD",
+        "symbol": "EX-PD-05",
+        "title": "DOCUMENTATION"
+      },
+      {
+        "code": "D000000119",
+        "org": "EX-PD",
+        "symbol": "EX-PD-05.1",
+        "title": "DOCUMENTATION - PLANNING TEAM"
+      },
+      {
+        "code": "D000000120",
+        "org": "EX-PD",
+        "symbol": "EX-PD-05.2",
+        "title": "DOCUMENTATION - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000121",
+        "org": "EX-PD",
+        "symbol": "EX-PD-05.3",
+        "title": "DOCUMENTATION - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000122",
+        "org": "EX-PD",
+        "symbol": "EX-PD-06",
+        "title": "RELEASE PLANNING"
+      },
+      {
+        "code": "D000000123",
+        "org": "EX-PD",
+        "symbol": "EX-PD-06.1",
+        "title": "RELEASE PLANNING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000124",
+        "org": "EX-PD",
+        "symbol": "EX-PD-06.2",
+        "title": "RELEASE PLANNING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000125",
+        "org": "EX-PD",
+        "symbol": "EX-PD-06.3",
+        "title": "RELEASE PLANNING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000126",
+        "org": "EX-PD",
+        "symbol": "EX-PD-07",
+        "title": "PRODUCT TESTING"
+      },
+      {
+        "code": "D000000127",
+        "org": "EX-PD",
+        "symbol": "EX-PD-07.1",
+        "title": "PRODUCT TESTING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000128",
+        "org": "EX-PD",
+        "symbol": "EX-PD-07.2",
+        "title": "PRODUCT TESTING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000129",
+        "org": "EX-PD",
+        "symbol": "EX-PD-07.3",
+        "title": "PRODUCT TESTING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000130",
+        "org": "EX-PD",
+        "symbol": "EX-PD-08",
+        "title": "PRODUCT SUPPORT"
+      },
+      {
+        "code": "D000000131",
+        "org": "EX-PD",
+        "symbol": "EX-PD-08.1",
+        "title": "PRODUCT SUPPORT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000132",
+        "org": "EX-PD",
+        "symbol": "EX-PD-08.2",
+        "title": "PRODUCT SUPPORT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000133",
+        "org": "EX-PD",
+        "symbol": "EX-PD-08.3",
+        "title": "PRODUCT SUPPORT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000134",
+        "org": "EX-OP",
+        "symbol": "EX-OP",
+        "title": "OPERATIONS"
+      },
+      {
+        "code": "D000000135",
+        "org": "EX-OP",
+        "symbol": "EX-OP-01",
+        "title": "WORK SCHEDULING"
+      },
+      {
+        "code": "D000000136",
+        "org": "EX-OP",
+        "symbol": "EX-OP-01.1",
+        "title": "WORK SCHEDULING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000137",
+        "org": "EX-OP",
+        "symbol": "EX-OP-01.2",
+        "title": "WORK SCHEDULING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000138",
+        "org": "EX-OP",
+        "symbol": "EX-OP-01.3",
+        "title": "WORK SCHEDULING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000139",
+        "org": "EX-OP",
+        "symbol": "EX-OP-02",
+        "title": "INVENTORY"
+      },
+      {
+        "code": "D000000140",
+        "org": "EX-OP",
+        "symbol": "EX-OP-02.1",
+        "title": "INVENTORY - PLANNING TEAM"
+      },
+      {
+        "code": "D000000141",
+        "org": "EX-OP",
+        "symbol": "EX-OP-02.2",
+        "title": "INVENTORY - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000142",
+        "org": "EX-OP",
+        "symbol": "EX-OP-02.3",
+        "title": "INVENTORY - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000143",
+        "org": "EX-OP",
+        "symbol": "EX-OP-03",
+        "title": "FACILITIES"
+      },
+      {
+        "code": "D000000144",
+        "org": "EX-OP",
+        "symbol": "EX-OP-03.1",
+        "title": "FACILITIES - PLANNING TEAM"
+      },
+      {
+        "code": "D000000145",
+        "org": "EX-OP",
+        "symbol": "EX-OP-03.2",
+        "title": "FACILITIES - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000146",
+        "org": "EX-OP",
+        "symbol": "EX-OP-03.3",
+        "title": "FACILITIES - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000147",
+        "org": "EX-OP",
+        "symbol": "EX-OP-04",
+        "title": "LOGISTICS"
+      },
+      {
+        "code": "D000000148",
+        "org": "EX-OP",
+        "symbol": "EX-OP-04.1",
+        "title": "LOGISTICS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000149",
+        "org": "EX-OP",
+        "symbol": "EX-OP-04.2",
+        "title": "LOGISTICS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000150",
+        "org": "EX-OP",
+        "symbol": "EX-OP-04.3",
+        "title": "LOGISTICS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000151",
+        "org": "EX-OP",
+        "symbol": "EX-OP-05",
+        "title": "PROCESS SUPPORT"
+      },
+      {
+        "code": "D000000152",
+        "org": "EX-OP",
+        "symbol": "EX-OP-05.1",
+        "title": "PROCESS SUPPORT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000153",
+        "org": "EX-OP",
+        "symbol": "EX-OP-05.2",
+        "title": "PROCESS SUPPORT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000154",
+        "org": "EX-OP",
+        "symbol": "EX-OP-05.3",
+        "title": "PROCESS SUPPORT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000155",
+        "org": "EX-OP",
+        "symbol": "EX-OP-06",
+        "title": "EQUIPMENT"
+      },
+      {
+        "code": "D000000156",
+        "org": "EX-OP",
+        "symbol": "EX-OP-06.1",
+        "title": "EQUIPMENT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000157",
+        "org": "EX-OP",
+        "symbol": "EX-OP-06.2",
+        "title": "EQUIPMENT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000158",
+        "org": "EX-OP",
+        "symbol": "EX-OP-06.3",
+        "title": "EQUIPMENT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000159",
+        "org": "EX-OP",
+        "symbol": "EX-OP-07",
+        "title": "MATERIALS"
+      },
+      {
+        "code": "D000000160",
+        "org": "EX-OP",
+        "symbol": "EX-OP-07.1",
+        "title": "MATERIALS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000161",
+        "org": "EX-OP",
+        "symbol": "EX-OP-07.2",
+        "title": "MATERIALS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000162",
+        "org": "EX-OP",
+        "symbol": "EX-OP-07.3",
+        "title": "MATERIALS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000163",
+        "org": "EX-OP",
+        "symbol": "EX-OP-08",
+        "title": "SERVICE COORDINATION"
+      },
+      {
+        "code": "D000000164",
+        "org": "EX-OP",
+        "symbol": "EX-OP-08.1",
+        "title": "SERVICE COORDINATION - PLANNING TEAM"
+      },
+      {
+        "code": "D000000165",
+        "org": "EX-OP",
+        "symbol": "EX-OP-08.2",
+        "title": "SERVICE COORDINATION - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000166",
+        "org": "EX-OP",
+        "symbol": "EX-OP-08.3",
+        "title": "SERVICE COORDINATION - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000167",
+        "org": "EX-CS",
+        "symbol": "EX-CS",
+        "title": "CUSTOMER SERVICES"
+      },
+      {
+        "code": "D000000168",
+        "org": "EX-CS",
+        "symbol": "EX-CS-01",
+        "title": "CUSTOMER CARE"
+      },
+      {
+        "code": "D000000169",
+        "org": "EX-CS",
+        "symbol": "EX-CS-01.1",
+        "title": "CUSTOMER CARE - PLANNING TEAM"
+      },
+      {
+        "code": "D000000170",
+        "org": "EX-CS",
+        "symbol": "EX-CS-01.2",
+        "title": "CUSTOMER CARE - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000171",
+        "org": "EX-CS",
+        "symbol": "EX-CS-01.3",
+        "title": "CUSTOMER CARE - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000172",
+        "org": "EX-CS",
+        "symbol": "EX-CS-02",
+        "title": "ORDER SUPPORT"
+      },
+      {
+        "code": "D000000173",
+        "org": "EX-CS",
+        "symbol": "EX-CS-02.1",
+        "title": "ORDER SUPPORT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000174",
+        "org": "EX-CS",
+        "symbol": "EX-CS-02.2",
+        "title": "ORDER SUPPORT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000175",
+        "org": "EX-CS",
+        "symbol": "EX-CS-02.3",
+        "title": "ORDER SUPPORT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000176",
+        "org": "EX-CS",
+        "symbol": "EX-CS-03",
+        "title": "FEEDBACK"
+      },
+      {
+        "code": "D000000177",
+        "org": "EX-CS",
+        "symbol": "EX-CS-03.1",
+        "title": "FEEDBACK - PLANNING TEAM"
+      },
+      {
+        "code": "D000000178",
+        "org": "EX-CS",
+        "symbol": "EX-CS-03.2",
+        "title": "FEEDBACK - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000179",
+        "org": "EX-CS",
+        "symbol": "EX-CS-03.3",
+        "title": "FEEDBACK - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000180",
+        "org": "EX-CS",
+        "symbol": "EX-CS-04",
+        "title": "ACCOUNT SERVICES"
+      },
+      {
+        "code": "D000000181",
+        "org": "EX-CS",
+        "symbol": "EX-CS-04.1",
+        "title": "ACCOUNT SERVICES - PLANNING TEAM"
+      },
+      {
+        "code": "D000000182",
+        "org": "EX-CS",
+        "symbol": "EX-CS-04.2",
+        "title": "ACCOUNT SERVICES - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000183",
+        "org": "EX-CS",
+        "symbol": "EX-CS-04.3",
+        "title": "ACCOUNT SERVICES - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000184",
+        "org": "EX-CS",
+        "symbol": "EX-CS-05",
+        "title": "HELP CENTER"
+      },
+      {
+        "code": "D000000185",
+        "org": "EX-CS",
+        "symbol": "EX-CS-05.1",
+        "title": "HELP CENTER - PLANNING TEAM"
+      },
+      {
+        "code": "D000000186",
+        "org": "EX-CS",
+        "symbol": "EX-CS-05.2",
+        "title": "HELP CENTER - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000187",
+        "org": "EX-CS",
+        "symbol": "EX-CS-05.3",
+        "title": "HELP CENTER - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000188",
+        "org": "EX-CS",
+        "symbol": "EX-CS-06",
+        "title": "SERVICE TRAINING"
+      },
+      {
+        "code": "D000000189",
+        "org": "EX-CS",
+        "symbol": "EX-CS-06.1",
+        "title": "SERVICE TRAINING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000190",
+        "org": "EX-CS",
+        "symbol": "EX-CS-06.2",
+        "title": "SERVICE TRAINING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000191",
+        "org": "EX-CS",
+        "symbol": "EX-CS-06.3",
+        "title": "SERVICE TRAINING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000192",
+        "org": "EX-CS",
+        "symbol": "EX-CS-07",
+        "title": "CUSTOMER RESEARCH"
+      },
+      {
+        "code": "D000000193",
+        "org": "EX-CS",
+        "symbol": "EX-CS-07.1",
+        "title": "CUSTOMER RESEARCH - PLANNING TEAM"
+      },
+      {
+        "code": "D000000194",
+        "org": "EX-CS",
+        "symbol": "EX-CS-07.2",
+        "title": "CUSTOMER RESEARCH - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000195",
+        "org": "EX-CS",
+        "symbol": "EX-CS-07.3",
+        "title": "CUSTOMER RESEARCH - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000196",
+        "org": "EX-CS",
+        "symbol": "EX-CS-08",
+        "title": "SERVICE QUALITY"
+      },
+      {
+        "code": "D000000197",
+        "org": "EX-CS",
+        "symbol": "EX-CS-08.1",
+        "title": "SERVICE QUALITY - PLANNING TEAM"
+      },
+      {
+        "code": "D000000198",
+        "org": "EX-CS",
+        "symbol": "EX-CS-08.2",
+        "title": "SERVICE QUALITY - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000199",
+        "org": "EX-CS",
+        "symbol": "EX-CS-08.3",
+        "title": "SERVICE QUALITY - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000200",
+        "org": "EX-MK",
+        "symbol": "EX-MK",
+        "title": "COMMUNICATIONS"
+      },
+      {
+        "code": "D000000201",
+        "org": "EX-MK",
+        "symbol": "EX-MK-01",
+        "title": "CONTENT"
+      },
+      {
+        "code": "D000000202",
+        "org": "EX-MK",
+        "symbol": "EX-MK-01.1",
+        "title": "CONTENT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000203",
+        "org": "EX-MK",
+        "symbol": "EX-MK-01.2",
+        "title": "CONTENT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000204",
+        "org": "EX-MK",
+        "symbol": "EX-MK-01.3",
+        "title": "CONTENT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000205",
+        "org": "EX-MK",
+        "symbol": "EX-MK-02",
+        "title": "BRAND DESIGN"
+      },
+      {
+        "code": "D000000206",
+        "org": "EX-MK",
+        "symbol": "EX-MK-02.1",
+        "title": "BRAND DESIGN - PLANNING TEAM"
+      },
+      {
+        "code": "D000000207",
+        "org": "EX-MK",
+        "symbol": "EX-MK-02.2",
+        "title": "BRAND DESIGN - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000208",
+        "org": "EX-MK",
+        "symbol": "EX-MK-02.3",
+        "title": "BRAND DESIGN - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000209",
+        "org": "EX-MK",
+        "symbol": "EX-MK-03",
+        "title": "EVENTS"
+      },
+      {
+        "code": "D000000210",
+        "org": "EX-MK",
+        "symbol": "EX-MK-03.1",
+        "title": "EVENTS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000211",
+        "org": "EX-MK",
+        "symbol": "EX-MK-03.2",
+        "title": "EVENTS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000212",
+        "org": "EX-MK",
+        "symbol": "EX-MK-03.3",
+        "title": "EVENTS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000213",
+        "org": "EX-MK",
+        "symbol": "EX-MK-04",
+        "title": "PUBLICATIONS"
+      },
+      {
+        "code": "D000000214",
+        "org": "EX-MK",
+        "symbol": "EX-MK-04.1",
+        "title": "PUBLICATIONS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000215",
+        "org": "EX-MK",
+        "symbol": "EX-MK-04.2",
+        "title": "PUBLICATIONS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000216",
+        "org": "EX-MK",
+        "symbol": "EX-MK-04.3",
+        "title": "PUBLICATIONS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000217",
+        "org": "EX-MK",
+        "symbol": "EX-MK-05",
+        "title": "DIGITAL MEDIA"
+      },
+      {
+        "code": "D000000218",
+        "org": "EX-MK",
+        "symbol": "EX-MK-05.1",
+        "title": "DIGITAL MEDIA - PLANNING TEAM"
+      },
+      {
+        "code": "D000000219",
+        "org": "EX-MK",
+        "symbol": "EX-MK-05.2",
+        "title": "DIGITAL MEDIA - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000220",
+        "org": "EX-MK",
+        "symbol": "EX-MK-05.3",
+        "title": "DIGITAL MEDIA - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000221",
+        "org": "EX-MK",
+        "symbol": "EX-MK-06",
+        "title": "CREATIVE SERVICES"
+      },
+      {
+        "code": "D000000222",
+        "org": "EX-MK",
+        "symbol": "EX-MK-06.1",
+        "title": "CREATIVE SERVICES - PLANNING TEAM"
+      },
+      {
+        "code": "D000000223",
+        "org": "EX-MK",
+        "symbol": "EX-MK-06.2",
+        "title": "CREATIVE SERVICES - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000224",
+        "org": "EX-MK",
+        "symbol": "EX-MK-06.3",
+        "title": "CREATIVE SERVICES - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000225",
+        "org": "EX-MK",
+        "symbol": "EX-MK-07",
+        "title": "MARKET RESEARCH"
+      },
+      {
+        "code": "D000000226",
+        "org": "EX-MK",
+        "symbol": "EX-MK-07.1",
+        "title": "MARKET RESEARCH - PLANNING TEAM"
+      },
+      {
+        "code": "D000000227",
+        "org": "EX-MK",
+        "symbol": "EX-MK-07.2",
+        "title": "MARKET RESEARCH - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000228",
+        "org": "EX-MK",
+        "symbol": "EX-MK-07.3",
+        "title": "MARKET RESEARCH - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000229",
+        "org": "EX-MK",
+        "symbol": "EX-MK-08",
+        "title": "INTERNAL NEWS"
+      },
+      {
+        "code": "D000000230",
+        "org": "EX-MK",
+        "symbol": "EX-MK-08.1",
+        "title": "INTERNAL NEWS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000231",
+        "org": "EX-MK",
+        "symbol": "EX-MK-08.2",
+        "title": "INTERNAL NEWS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000232",
+        "org": "EX-MK",
+        "symbol": "EX-MK-08.3",
+        "title": "INTERNAL NEWS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000233",
+        "org": "EX-QA",
+        "symbol": "EX-QA",
+        "title": "QUALITY SERVICES"
+      },
+      {
+        "code": "D000000234",
+        "org": "EX-QA",
+        "symbol": "EX-QA-01",
+        "title": "QUALITY PLANNING"
+      },
+      {
+        "code": "D000000235",
+        "org": "EX-QA",
+        "symbol": "EX-QA-01.1",
+        "title": "QUALITY PLANNING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000236",
+        "org": "EX-QA",
+        "symbol": "EX-QA-01.2",
+        "title": "QUALITY PLANNING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000237",
+        "org": "EX-QA",
+        "symbol": "EX-QA-01.3",
+        "title": "QUALITY PLANNING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000238",
+        "org": "EX-QA",
+        "symbol": "EX-QA-02",
+        "title": "DOCUMENT REVIEW"
+      },
+      {
+        "code": "D000000239",
+        "org": "EX-QA",
+        "symbol": "EX-QA-02.1",
+        "title": "DOCUMENT REVIEW - PLANNING TEAM"
+      },
+      {
+        "code": "D000000240",
+        "org": "EX-QA",
+        "symbol": "EX-QA-02.2",
+        "title": "DOCUMENT REVIEW - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000241",
+        "org": "EX-QA",
+        "symbol": "EX-QA-02.3",
+        "title": "DOCUMENT REVIEW - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000242",
+        "org": "EX-QA",
+        "symbol": "EX-QA-03",
+        "title": "TEST METHODS"
+      },
+      {
+        "code": "D000000243",
+        "org": "EX-QA",
+        "symbol": "EX-QA-03.1",
+        "title": "TEST METHODS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000244",
+        "org": "EX-QA",
+        "symbol": "EX-QA-03.2",
+        "title": "TEST METHODS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000245",
+        "org": "EX-QA",
+        "symbol": "EX-QA-03.3",
+        "title": "TEST METHODS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000246",
+        "org": "EX-QA",
+        "symbol": "EX-QA-04",
+        "title": "PROCESS REVIEW"
+      },
+      {
+        "code": "D000000247",
+        "org": "EX-QA",
+        "symbol": "EX-QA-04.1",
+        "title": "PROCESS REVIEW - PLANNING TEAM"
+      },
+      {
+        "code": "D000000248",
+        "org": "EX-QA",
+        "symbol": "EX-QA-04.2",
+        "title": "PROCESS REVIEW - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000249",
+        "org": "EX-QA",
+        "symbol": "EX-QA-04.3",
+        "title": "PROCESS REVIEW - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000250",
+        "org": "EX-QA",
+        "symbol": "EX-QA-05",
+        "title": "STANDARDS"
+      },
+      {
+        "code": "D000000251",
+        "org": "EX-QA",
+        "symbol": "EX-QA-05.1",
+        "title": "STANDARDS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000252",
+        "org": "EX-QA",
+        "symbol": "EX-QA-05.2",
+        "title": "STANDARDS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000253",
+        "org": "EX-QA",
+        "symbol": "EX-QA-05.3",
+        "title": "STANDARDS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000254",
+        "org": "EX-QA",
+        "symbol": "EX-QA-06",
+        "title": "CORRECTIVE ACTIONS"
+      },
+      {
+        "code": "D000000255",
+        "org": "EX-QA",
+        "symbol": "EX-QA-06.1",
+        "title": "CORRECTIVE ACTIONS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000256",
+        "org": "EX-QA",
+        "symbol": "EX-QA-06.2",
+        "title": "CORRECTIVE ACTIONS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000257",
+        "org": "EX-QA",
+        "symbol": "EX-QA-06.3",
+        "title": "CORRECTIVE ACTIONS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000258",
+        "org": "EX-QA",
+        "symbol": "EX-QA-07",
+        "title": "CONTINUOUS IMPROVEMENT"
+      },
+      {
+        "code": "D000000259",
+        "org": "EX-QA",
+        "symbol": "EX-QA-07.1",
+        "title": "CONTINUOUS IMPROVEMENT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000260",
+        "org": "EX-QA",
+        "symbol": "EX-QA-07.2",
+        "title": "CONTINUOUS IMPROVEMENT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000261",
+        "org": "EX-QA",
+        "symbol": "EX-QA-07.3",
+        "title": "CONTINUOUS IMPROVEMENT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000262",
+        "org": "EX-QA",
+        "symbol": "EX-QA-08",
+        "title": "QUALITY TRAINING"
+      },
+      {
+        "code": "D000000263",
+        "org": "EX-QA",
+        "symbol": "EX-QA-08.1",
+        "title": "QUALITY TRAINING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000264",
+        "org": "EX-QA",
+        "symbol": "EX-QA-08.2",
+        "title": "QUALITY TRAINING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000265",
+        "org": "EX-QA",
+        "symbol": "EX-QA-08.3",
+        "title": "QUALITY TRAINING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000266",
+        "org": "EX-RS",
+        "symbol": "EX-RS",
+        "title": "RESEARCH AND PLANNING"
+      },
+      {
+        "code": "D000000267",
+        "org": "EX-RS",
+        "symbol": "EX-RS-01",
+        "title": "RESEARCH SUPPORT"
+      },
+      {
+        "code": "D000000268",
+        "org": "EX-RS",
+        "symbol": "EX-RS-01.1",
+        "title": "RESEARCH SUPPORT - PLANNING TEAM"
+      },
+      {
+        "code": "D000000269",
+        "org": "EX-RS",
+        "symbol": "EX-RS-01.2",
+        "title": "RESEARCH SUPPORT - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000270",
+        "org": "EX-RS",
+        "symbol": "EX-RS-01.3",
+        "title": "RESEARCH SUPPORT - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000271",
+        "org": "EX-RS",
+        "symbol": "EX-RS-02",
+        "title": "SURVEY DESIGN"
+      },
+      {
+        "code": "D000000272",
+        "org": "EX-RS",
+        "symbol": "EX-RS-02.1",
+        "title": "SURVEY DESIGN - PLANNING TEAM"
+      },
+      {
+        "code": "D000000273",
+        "org": "EX-RS",
+        "symbol": "EX-RS-02.2",
+        "title": "SURVEY DESIGN - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000274",
+        "org": "EX-RS",
+        "symbol": "EX-RS-02.3",
+        "title": "SURVEY DESIGN - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000275",
+        "org": "EX-RS",
+        "symbol": "EX-RS-03",
+        "title": "DATA ANALYSIS"
+      },
+      {
+        "code": "D000000276",
+        "org": "EX-RS",
+        "symbol": "EX-RS-03.1",
+        "title": "DATA ANALYSIS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000277",
+        "org": "EX-RS",
+        "symbol": "EX-RS-03.2",
+        "title": "DATA ANALYSIS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000278",
+        "org": "EX-RS",
+        "symbol": "EX-RS-03.3",
+        "title": "DATA ANALYSIS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000279",
+        "org": "EX-RS",
+        "symbol": "EX-RS-04",
+        "title": "PLANNING"
+      },
+      {
+        "code": "D000000280",
+        "org": "EX-RS",
+        "symbol": "EX-RS-04.1",
+        "title": "PLANNING - PLANNING TEAM"
+      },
+      {
+        "code": "D000000281",
+        "org": "EX-RS",
+        "symbol": "EX-RS-04.2",
+        "title": "PLANNING - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000282",
+        "org": "EX-RS",
+        "symbol": "EX-RS-04.3",
+        "title": "PLANNING - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000283",
+        "org": "EX-RS",
+        "symbol": "EX-RS-05",
+        "title": "PILOT PROGRAMS"
+      },
+      {
+        "code": "D000000284",
+        "org": "EX-RS",
+        "symbol": "EX-RS-05.1",
+        "title": "PILOT PROGRAMS - PLANNING TEAM"
+      },
+      {
+        "code": "D000000285",
+        "org": "EX-RS",
+        "symbol": "EX-RS-05.2",
+        "title": "PILOT PROGRAMS - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000286",
+        "org": "EX-RS",
+        "symbol": "EX-RS-05.3",
+        "title": "PILOT PROGRAMS - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000287",
+        "org": "EX-RS",
+        "symbol": "EX-RS-06",
+        "title": "INNOVATION"
+      },
+      {
+        "code": "D000000288",
+        "org": "EX-RS",
+        "symbol": "EX-RS-06.1",
+        "title": "INNOVATION - PLANNING TEAM"
+      },
+      {
+        "code": "D000000289",
+        "org": "EX-RS",
+        "symbol": "EX-RS-06.2",
+        "title": "INNOVATION - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000290",
+        "org": "EX-RS",
+        "symbol": "EX-RS-06.3",
+        "title": "INNOVATION - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000291",
+        "org": "EX-RS",
+        "symbol": "EX-RS-07",
+        "title": "EVALUATION"
+      },
+      {
+        "code": "D000000292",
+        "org": "EX-RS",
+        "symbol": "EX-RS-07.1",
+        "title": "EVALUATION - PLANNING TEAM"
+      },
+      {
+        "code": "D000000293",
+        "org": "EX-RS",
+        "symbol": "EX-RS-07.2",
+        "title": "EVALUATION - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000294",
+        "org": "EX-RS",
+        "symbol": "EX-RS-07.3",
+        "title": "EVALUATION - SUPPORT TEAM"
+      },
+      {
+        "code": "D000000295",
+        "org": "EX-RS",
+        "symbol": "EX-RS-08",
+        "title": "KNOWLEDGE SERVICES"
+      },
+      {
+        "code": "D000000296",
+        "org": "EX-RS",
+        "symbol": "EX-RS-08.1",
+        "title": "KNOWLEDGE SERVICES - PLANNING TEAM"
+      },
+      {
+        "code": "D000000297",
+        "org": "EX-RS",
+        "symbol": "EX-RS-08.2",
+        "title": "KNOWLEDGE SERVICES - DELIVERY TEAM"
+      },
+      {
+        "code": "D000000298",
+        "org": "EX-RS",
+        "symbol": "EX-RS-08.3",
+        "title": "KNOWLEDGE SERVICES - SUPPORT TEAM"
+      }
+    ];
+
+    function symbolKey(value) {
+      return String(value)
+        .trim()
+        .toUpperCase()
+        .replace(/^EX(?:[-.]|(?=\d))/, "")
+        .replace(/[^A-Z0-9.]/g, "");
+    }
+
+    const index = new Map(RECORDS.flatMap(record => [
+      [record.code, record],
+      [symbolKey(record.symbol), record]
+    ]));
+
+    function find(text) {
+      const query = String(text).trim().toUpperCase();
+      if (!query) return null;
+
+      let record = index.get(query);
+      if (record) return record;
+
+      const code = query.match(CODE_PATTERN)?.[0];
+      if (code && (record = index.get(code))) return record;
+
+      for (const token of query.split(/\s+/)) {
+        record = index.get(symbolKey(token));
+        if (record) return record;
+      }
+
+      return null;
+    }
+
+    const form = document.getElementById("find");
+    const input = document.getElementById("query");
+    const output = document.getElementById("results");
+    const hit = document.getElementById("hit");
+    const miss = document.getElementById("miss");
+    const showAll = document.getElementById("showAll");
+    const all = document.getElementById("all");
+
+    function render(record) {
+      const fragment = (record ? hit : miss).content.cloneNode(true);
+
+      if (record) {
+        for (const cell of fragment.querySelectorAll("[data-field]")) {
+          cell.textContent = record[cell.dataset.field] ?? "-";
+        }
+      }
+
+      output.replaceChildren(fragment);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      render(find(input.value));
+    });
+
+    showAll.addEventListener("click", () => {
+      const fragment = all.content.cloneNode(true);
+      const tbody = fragment.querySelector("tbody");
+
+      for (const { code, title, symbol, org } of RECORDS) {
+        const row = tbody.insertRow();
+
+        for (const value of [code, title, symbol, org]) {
+          row.insertCell().textContent = value ?? "-";
+        }
+      }
+
+      output.replaceChildren(fragment);
+    });
+
+    console.assert(
+      find("EX-00") === RECORDS[0] &&
+      find("D000000001") === RECORDS[0] &&
+      find("prefix D000000001 suffix") === RECORDS[0] &&
+      find("hr") === RECORDS[1] &&
+      find("IT-02.1")?.symbol === "EX-IT-02.1" &&
+      find("no-match") === null,
+      "Directory search self-check failed"
+    );
+  </script>
+</body>
+
+</html>

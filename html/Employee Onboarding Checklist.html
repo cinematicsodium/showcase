@@ -1,0 +1,1785 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>DEMO | Employee Onboarding Checklist</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&amp;display=swap">
+
+    <style id="electric-tide-shared">
+:root {
+  color-scheme: dark;
+  --background: #040D1B;
+  --surface: #0C1A2C;
+  --surfaceRaised: #162B40;
+  --primary: #00F5B8;
+  --secondary: #58FFD4;
+  --text: #F0FCFF;
+  --textMuted: #8CA5B6;
+  --error: #FF4057;
+  --errorText: #FF8290;
+  --errorBackground: #301522;
+  --errorBorder: #B82E45;
+
+  --font: "Google Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --type-title: clamp(1.75rem, 3.6vw, 2.625rem);
+  --type-section: 1.375rem;
+  --type-heading: 1rem;
+  --type-body: 0.9375rem;
+  --type-label: 0.75rem;
+  --type-metric: clamp(2.25rem, 5vw, 3.125rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --page-width: 1240px;
+  --page-gutter: 32px;
+  --panel-padding: 24px;
+  --radius: 8px;
+  --control-radius: 6px;
+  --control-height: 44px;
+  --transition: 120ms ease-out;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-5); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font: 400 var(--type-body)/1.65 var(--font);
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+button, input, select, textarea, code, pre, kbd, samp { font-family: var(--font); }
+button, input, select, textarea { font-size: inherit; }
+button, input, select, textarea, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--primary); color: var(--background); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+a { color: var(--secondary); text-underline-offset: 3px; }
+a:hover { color: var(--primary); }
+h1, h2, h3, h4, strong, b { font-weight: 600; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; }
+h1 { font-size: var(--type-title); letter-spacing: -0.045em; }
+h2 { font-size: var(--type-section); letter-spacing: -0.025em; }
+h3, h4 { font-size: var(--type-heading); }
+p { margin: 0 0 var(--space-4); }
+.sr-only, .skip-link:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link:focus {
+  position: absolute; top: var(--space-2); left: var(--space-2); z-index: 5;
+  padding: var(--space-3) var(--space-4); background: var(--primary); color: var(--background);
+  border-radius: var(--control-radius);
+}
+.site-container, .site-main {
+  width: min(var(--page-width), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+  min-width: 0;
+}
+.site-main { flex: 1 0 auto; padding-bottom: var(--space-8); }
+.page-header {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-5);
+  padding: var(--space-7) 0 var(--space-6); margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--surfaceRaised);
+}
+.page-header.has-metric { grid-template-columns: minmax(0, 1fr) auto; }
+.eyebrow, .technical-label, .section-meta, .label-text {
+  font-size: var(--type-label); font-weight: 500; line-height: 1.5;
+  text-transform: uppercase; letter-spacing: 0.045em; color: var(--textMuted);
+}
+.eyebrow { color: var(--primary); margin: 0 0 var(--space-3); }
+.page-header h1 { max-width: 100%; color: var(--text); }
+.page-intro {
+  max-width: 90ch; margin: var(--space-4) 0 0;
+  color: var(--textMuted); line-height: 1.65;
+}
+.panel {
+  min-width: 0; padding: var(--panel-padding); background: var(--surface);
+  border: 1px solid var(--surfaceRaised); border-radius: var(--radius);
+}
+.panel-header { margin-bottom: var(--space-5); }
+.panel-header > :last-child { margin-bottom: 0; }
+.section-title { color: var(--text); font-size: var(--type-section); }
+.section-description { color: var(--textMuted); margin: var(--space-2) 0 0; }
+button, .button {
+  display: inline-flex; justify-content: center; align-items: center; gap: var(--space-2);
+  min-height: var(--control-height); padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--primary); border-radius: var(--control-radius);
+  background: var(--primary); color: var(--background); font-weight: 600;
+  font-size: var(--type-label); line-height: 1.4; text-align: center; cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+button:hover, .button:hover { background: var(--secondary); border-color: var(--secondary); color: var(--background); }
+button.secondary, .button.secondary, .control-button {
+  background: var(--surfaceRaised); border-color: var(--textMuted); color: var(--text);
+}
+button.secondary:hover, .button.secondary:hover, .control-button:hover {
+  background: var(--surfaceRaised); border-color: var(--primary); color: var(--primary);
+}
+button.ghost { background: transparent; border-color: transparent; color: var(--textMuted); }
+button.ghost:hover { background: var(--surfaceRaised); border-color: var(--surfaceRaised); color: var(--text); }
+button:disabled, button:disabled:hover {
+  background: var(--surface); border-color: var(--surfaceRaised); color: var(--textMuted); cursor: not-allowed;
+}
+input:not([type="checkbox"]), textarea, select {
+  min-height: var(--control-height); width: 100%; min-width: 0; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--textMuted); border-radius: var(--control-radius);
+  background: var(--background); color: var(--text); caret-color: var(--primary); font-weight: 400;
+  transition: border-color var(--transition);
+}
+input:not([type="checkbox"]):hover, textarea:hover, select:hover { border-color: var(--secondary); }
+input:not([type="checkbox"]):focus, textarea:focus, select:focus { border-color: var(--primary); }
+input::placeholder, textarea::placeholder { color: var(--textMuted); opacity: 1; }
+input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+code, pre { font-size: var(--type-label); overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; }
+.error-panel {
+  border: 1px solid var(--errorBorder); border-left: 3px solid var(--error);
+  background: var(--errorBackground); color: var(--errorText); border-radius: var(--control-radius);
+}
+.table-wrap { max-width: 100%; overflow-x: auto; scrollbar-color: var(--textMuted) var(--surface); scrollbar-width: thin; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--surfaceRaised); text-align: left; vertical-align: top; }
+th { background: var(--surfaceRaised); color: var(--textMuted); font-size: var(--type-label); font-weight: 600; }
+.site-footer { border-top: 1px solid var(--surfaceRaised); }
+.site-footer .site-container {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding-block: var(--space-5); font-size: var(--type-label); color: var(--textMuted);
+}
+.site-footer a { color: var(--textMuted); white-space: nowrap; }
+.site-footer a:hover { color: var(--primary); }
+@media (max-width: 900px) {
+  :root { --page-gutter: 24px; --panel-padding: 20px; }
+}
+@media (max-width: 640px) {
+  :root { --page-gutter: 16px; --panel-padding: 16px; --type-section: 1.1875rem; }
+  .page-header, .page-header.has-metric { grid-template-columns: 1fr; padding: var(--space-6) 0 var(--space-5); margin-bottom: var(--space-5); }
+  .site-main { padding-bottom: var(--space-7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+  </style>
+  <style id="page-styles">
+.selection-hero { min-width: 164px; padding: var(--space-4) var(--space-5); background: var(--surface); border: 1px solid var(--surfaceRaised); border-radius: var(--radius); }
+.selection-number { display: block; color: var(--primary); font-size: var(--type-metric); line-height: 1.05; font-weight: 600; font-variant-numeric: tabular-nums; }
+.selection-caption, .selection-detail { display: block; font-size: var(--type-label); color: var(--textMuted); line-height: 1.5; }
+.selection-caption { color: var(--text); margin-top: var(--space-2); text-transform: uppercase; }
+.selection-detail { margin-top: var(--space-1); }
+.identity { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-6); align-items: center; }
+.technical-label { display: block; margin: 0 0 var(--space-2); }
+.field { display: grid; gap: var(--space-2); }
+.field .technical-label { margin: 0; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; margin: var(--space-5) 0; }
+.resource-section { min-width: 0; }
+.section-header { display: grid; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--surfaceRaised); }
+.section-meta { display: block; margin-top: var(--space-2); color: var(--secondary); }
+.section-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.control-button { min-height: 36px; padding-inline: var(--space-3); }
+.file-tree, .options { display: grid; }
+.tree-node, .tree-text, .tree-row, .option > span { min-width: 0; }
+.tree-children { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--surfaceRaised); }
+.tree-children.collapsed { display: none; }
+.tree-row { display: grid; grid-template-columns: 28px 20px minmax(0, 1fr); gap: var(--space-2); align-items: start; padding: var(--space-3) 0; }
+.collapse-button, .collapse-spacer { width: 26px; height: 26px; }
+.collapse-button { min-height: 26px; padding: 0; border-color: var(--textMuted); background: var(--surfaceRaised); color: var(--text); font-size: var(--type-body); }
+.collapse-button:hover { border-color: var(--primary); background: var(--surfaceRaised); color: var(--primary); }
+input[type="checkbox"] { appearance: none; width: 18px; height: 18px; margin: 4px 0 0; border: 1px solid var(--textMuted); border-radius: 3px; background: var(--background); display: inline-grid; place-content: center; }
+input[type="checkbox"]:hover { border-color: var(--primary); }
+input[type="checkbox"]:checked, input[type="checkbox"]:indeterminate { background: var(--primary); border-color: var(--primary); }
+input[type="checkbox"]:checked::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--background); border-bottom: 2px solid var(--background); transform: rotate(-45deg) translateY(-1px); }
+input[type="checkbox"]:indeterminate::after { content: ""; width: 10px; height: 2px; background: var(--background); transform: none; border: 0; }
+.tree-row label { cursor: pointer; min-width: 0; }
+.tree-text { display: grid; justify-items: start; gap: var(--space-1); }
+.tree-title, .option-title { color: var(--text); font-weight: 500; line-height: 1.5; }
+.tree-title.folder { display: block; }
+.node-type { display: inline; margin-right: var(--space-2); font-size: var(--type-label); color: var(--textMuted); }
+.tree-detail, .option-detail { display: block; max-width: 100%; color: var(--textMuted); font-size: var(--type-label); line-height: 1.6; overflow-wrap: anywhere; }
+.restricted-badge, .standard-access-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--type-label); line-height: 1.5; }
+.restricted-badge { color: var(--errorText); }
+.standard-access-badge { color: var(--primary); }
+.restricted-badge::before, .standard-access-badge::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+.restricted-badge::before { background: var(--error); }
+.option { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) 0; cursor: pointer; border-bottom: 1px solid var(--surfaceRaised); }
+.option:last-child { border-bottom: 0; }
+.option:hover .option-title, .tree-row label:hover .tree-title { color: var(--secondary); }
+.option-detail { margin-top: var(--space-1); }
+.action-area { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.status { display: inline-block; color: var(--textMuted); font-size: var(--type-label); line-height: 1.5; overflow-wrap: anywhere; }
+.status.error, .warning { color: var(--errorText); background: var(--errorBackground); border: 1px solid var(--errorBorder); border-left: 3px solid var(--error); padding: var(--space-2) var(--space-3); border-radius: var(--control-radius); }
+.status.success { color: var(--primary); }
+.output { display: none; margin-top: var(--space-5); }
+.output.visible { display: block; }
+.output-header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-4); }
+.warning { font-size: var(--type-label); margin: var(--space-3) 0 0; }
+pre { margin: 0; max-height: 420px; overflow: auto; padding: var(--space-4); color: var(--text); background: var(--background); border: 1px solid var(--surfaceRaised); border-radius: var(--control-radius); line-height: 1.7; }
+.output-actions { margin-top: var(--space-3); }
+.empty { color: var(--textMuted); font-size: var(--type-label); margin-top: var(--space-4); }
+@media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .identity { grid-template-columns: 1fr; gap: var(--space-4); }
+  .selection-hero { display: flex; align-items: center; gap: var(--space-4); min-width: 0; padding: var(--space-3) var(--space-4); }
+  .selection-caption { margin-top: 0; }
+  .tree-children { margin-left: 3px; padding-left: 6px; }
+  .tree-row { grid-template-columns: 26px 18px minmax(0, 1fr); gap: 6px; }
+  .actions, .action-area .status { width: 100%; }
+  .actions { display: grid; grid-template-columns: 1fr; }
+  .output-header { flex-direction: column; }
+  .output-header .action-button { width: 100%; }
+}
+  </style>
+</head>
+
+<body id="page-top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+    <main class="site-main app" id="main-content" tabindex="-1">
+
+        <header class="page-header has-metric masthead">
+            <div>
+                <p class="eyebrow">DEMO / EXAMPLE ORGANIZATION / EMPLOYEE ACCESS</p>
+
+                <h1>Employee Onboarding Checklist</h1>
+
+                <p class="page-intro intro">
+                    Build a sample onboarding request with fictional file paths and
+                    group mailboxes. Use demonstration data only.
+                </p>
+            </div>
+
+            <aside class="selection-hero" aria-label="Current selection summary">
+                <span id="selectionCount" aria-live="polite" class="selection-number">00</span>
+
+                <div>
+                    <span class="selection-caption">Selected</span>
+                    <span id="selectionDetail" class="selection-detail">
+                        0 FILE PATHS<br>
+                        0 MAILBOXES
+                    </span>
+                </div>
+            </aside>
+        </header>
+
+        <section class="panel identity" aria-labelledby="employeeHeading">
+            <div>
+                <p class="technical-label">01 / EMPLOYEE</p>
+                <h2 id="employeeHeading" class="section-title">Identify employee</h2>
+                <p class="section-description">
+                    Enter a fictional name for the sample email subject and request body. Do not enter real employee information.
+                </p>
+            </div>
+
+            <label class="field" for="employeeName">
+                <span class="technical-label">EMPLOYEE NAME</span>
+                <input id="employeeName" type="text" autocomplete="off" placeholder="Alex Example"
+                    aria-describedby="employeeHeading">
+            </label>
+        </section>
+
+        <div class="workspace">
+
+            <section class="panel resource-section" aria-labelledby="fileHeading">
+                <header class="panel-header section-header">
+                    <div class="section-heading-copy">
+                        <p class="technical-label">02 / ACCESS</p>
+                        <h2 id="fileHeading" class="section-title">File paths</h2>
+                        <span id="fileCount" class="section-meta">0 SELECTED</span>
+                    </div>
+
+                    <div class="section-controls" aria-label="File path controls">
+                        <button id="selectAllFilesButton" class="control-button" type="button">
+                            Select all
+                        </button>
+
+                        <button id="selectNoFilesButton" class="control-button" type="button">
+                            None
+                        </button>
+
+                        <button id="expandAllButton" class="control-button" type="button">
+                            Expand
+                        </button>
+
+                        <button id="collapseAllButton" class="control-button" type="button">
+                            Collapse
+                        </button>
+                    </div>
+                </header>
+
+                <div id="fileOptions"></div>
+            </section>
+
+            <section class="panel resource-section" aria-labelledby="mailboxHeading">
+                <header class="panel-header section-header">
+                    <div class="section-heading-copy">
+                        <p class="technical-label">03 / COMMUNICATION</p>
+                        <h2 id="mailboxHeading" class="section-title">Group mailboxes</h2>
+                        <span id="mailboxCount" class="section-meta">0 SELECTED</span>
+                    </div>
+
+                    <div class="section-controls" aria-label="Mailbox controls">
+                        <button id="selectAllMailboxesButton" class="control-button" type="button">
+                            Select all
+                        </button>
+
+                        <button id="selectNoMailboxesButton" class="control-button" type="button">
+                            None
+                        </button>
+                    </div>
+                </header>
+
+                <div id="mailboxOptions" class="options"></div>
+            </section>
+
+        </div>
+
+        <footer class="panel action-area">
+            <div class="actions">
+                <button id="createDraftButton" class="action-button primary" type="button">
+                    Create Email Draft
+                </button>
+
+                <button id="copySelectionsButton" class="action-button secondary" type="button">
+                    Copy Selection
+                </button>
+
+                <button id="clearButton" class="action-button ghost" type="button">
+                    Reset
+                </button>
+            </div>
+
+            <span id="status" class="status" role="status" aria-live="polite">
+                [READY]
+            </span>
+        </footer>
+
+        <section id="fallbackOutput" class="panel output" aria-labelledby="fallbackHeading">
+            <header class="output-header">
+                <div>
+                    <p class="technical-label">MANUAL FALLBACK</p>
+                    <h2 id="fallbackHeading" class="section-title">
+                        Email content
+                    </h2>
+
+                    <p class="warning">
+                        [LINK TOO LONG — COPY CONTENT INTO YOUR EMAIL APP]
+                    </p>
+                </div>
+
+                <button id="copyButton" class="action-button secondary" type="button">
+                    Copy Content
+                </button>
+            </header>
+
+            <pre id="fallbackCode"></pre>
+
+            <div class="output-actions">
+                <span id="copyStatus" class="status" role="status" aria-live="polite"></span>
+            </div>
+        </section>
+
+    </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <span>DEMO / Employee Resources</span>
+      <a href="#page-top">Back to top</a>
+    </div>
+  </footer>
+
+    <script>
+        const CONFIG = {
+            "safeUrlLengthLimit": 1800,
+            "unrestrictedRootPath": "Demo Workspace",
+            "filePaths": [
+                {
+                    "label": "01 - Project Planning",
+                    "path": "Demo Workspace\\01 - Project Planning",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Sample Schedules",
+                    "path": "Demo Workspace\\01 - Project Planning\\Sample Schedules",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Templates",
+                    "path": "Demo Workspace\\01 - Project Planning\\Sample Schedules\\Templates",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Meeting Notes",
+                    "path": "Demo Workspace\\01 - Project Planning\\Meeting Notes",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Project Reports",
+                    "path": "Demo Workspace\\01 - Project Planning\\Project Reports",
+                    "is_restricted": true
+                },
+                {
+                    "label": "02 - Product Design",
+                    "path": "Demo Workspace\\02 - Product Design",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Practice Exercises",
+                    "path": "Demo Workspace\\03 - Learning Center\\Practice Exercises",
+                    "is_restricted": true
+                },
+                {
+                    "label": "04 - Finance Samples",
+                    "path": "Demo Workspace\\04 - Finance Samples",
+                    "is_restricted": true
+                },
+                {
+                    "label": "05 - Operations",
+                    "path": "Demo Workspace\\05 - Operations",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Process Guides",
+                    "path": "Demo Workspace\\05 - Operations\\Process Guides",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Training Materials",
+                    "path": "Demo Workspace\\05 - Operations\\Training Materials",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Inventory Samples",
+                    "path": "Demo Workspace\\05 - Operations\\Inventory Samples",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Test Reports",
+                    "path": "Demo Workspace\\05 - Operations\\Test Reports",
+                    "is_restricted": true
+                },
+                {
+                    "label": "06 - Quality Review",
+                    "path": "Demo Workspace\\06 - Quality Review",
+                    "is_restricted": true
+                },
+                {
+                    "label": "Sample Audit Forms",
+                    "path": "Demo Workspace\\06 - Quality Review\\Sample Audit Forms",
+                    "is_restricted": true
+                }
+            ],
+            "groupMailboxes": [
+                {
+                    "label": "Project Support",
+                    "address": "project-support@example.invalid"
+                },
+                {
+                    "label": "Design Requests",
+                    "address": "design-requests@example.invalid"
+                },
+                {
+                    "label": "Training Help",
+                    "address": "training-help@example.invalid"
+                },
+                {
+                    "label": "Equipment Requests",
+                    "address": "equipment-requests@example.invalid"
+                },
+                {
+                    "label": "Sample Accounts",
+                    "address": "sample-accounts@example.invalid"
+                },
+                {
+                    "label": "People Services",
+                    "address": "people-services@example.invalid"
+                },
+                {
+                    "label": "Access Support",
+                    "address": "access-support@example.invalid"
+                },
+                {
+                    "label": "Travel Desk",
+                    "address": "travel-desk@example.invalid"
+                },
+                {
+                    "label": "Remote Work",
+                    "address": "remote-work@example.invalid"
+                },
+                {
+                    "label": "Schedule Support",
+                    "address": "schedule-support@example.invalid"
+                },
+                {
+                    "label": "Customer Help",
+                    "address": "customer-help@example.invalid"
+                },
+                {
+                    "label": "Team Announcements",
+                    "address": "team-announcements@example.invalid"
+                },
+                {
+                    "label": "Facilities Desk",
+                    "address": "facilities-desk@example.invalid"
+                },
+                {
+                    "label": "Quality Feedback",
+                    "address": "quality-feedback@example.invalid"
+                },
+                {
+                    "label": "General Inquiries",
+                    "address": "general-inquiries@example.invalid"
+                }
+            ]
+        };
+
+        const SECTION_DIVIDER = "=".repeat(50);
+
+        const employeeNameInput =
+            document.getElementById("employeeName");
+
+        const fileOptions =
+            document.getElementById("fileOptions");
+
+        const mailboxOptions =
+            document.getElementById("mailboxOptions");
+
+        const createDraftButton =
+            document.getElementById("createDraftButton");
+
+        const copySelectionsButton =
+            document.getElementById("copySelectionsButton");
+
+        const clearButton =
+            document.getElementById("clearButton");
+
+        const statusEl =
+            document.getElementById("status");
+
+        const fallbackOutput =
+            document.getElementById("fallbackOutput");
+
+        const fallbackCode =
+            document.getElementById("fallbackCode");
+
+        const copyButton =
+            document.getElementById("copyButton");
+
+        const copyStatus =
+            document.getElementById("copyStatus");
+
+        const selectionCount =
+            document.getElementById("selectionCount");
+
+        const selectionDetail =
+            document.getElementById("selectionDetail");
+
+        const fileCount =
+            document.getElementById("fileCount");
+
+        const mailboxCount =
+            document.getElementById("mailboxCount");
+
+        const selectAllFilesButton =
+            document.getElementById("selectAllFilesButton");
+
+        const selectNoFilesButton =
+            document.getElementById("selectNoFilesButton");
+
+        const selectAllMailboxesButton =
+            document.getElementById("selectAllMailboxesButton");
+
+        const selectNoMailboxesButton =
+            document.getElementById("selectNoMailboxesButton");
+
+        const expandAllButton =
+            document.getElementById("expandAllButton");
+
+        const collapseAllButton =
+            document.getElementById("collapseAllButton");
+
+        function createOption(item, index, type) {
+            const id = `${type}-${index}`;
+
+            const label = document.createElement("label");
+            label.className = "option";
+            label.setAttribute("for", id);
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.id = id;
+            checkbox.name = type;
+            checkbox.value =
+                type === "file" ? item.path : item.address;
+            checkbox.dataset.label = item.label;
+
+            const text = document.createElement("span");
+
+            const title = document.createElement("span");
+            title.className = "option-title";
+            title.textContent = item.label;
+
+            const detail = document.createElement("span");
+            detail.className = "option-detail";
+            detail.textContent =
+                type === "file" ? item.path : item.address;
+
+            text.append(title, detail);
+            label.append(checkbox, text);
+
+            return label;
+        }
+
+        function createTreeNode(name, path, item = null) {
+            return {
+                name,
+                path,
+                item,
+                children: new Map()
+            };
+        }
+
+        function isFilePath(path) {
+            return /(?:^|[\\/])?[^\\/]+\.[A-Za-z0-9]{1,10}$/.test(path);
+        }
+
+        function isFolderNode(node) {
+            return (
+                node.children.size > 0 ||
+                !node.item ||
+                !isFilePath(node.item.path)
+            );
+        }
+
+        function splitFilePath(path) {
+            return path
+                .split(/[\\/]+/)
+                .filter(Boolean);
+        }
+
+        function buildFileTree(filePaths) {
+            const root = createTreeNode("", "", null);
+
+            filePaths.forEach(item => {
+                const parts = splitFilePath(item.path);
+
+                let current = root;
+                let currentPath = "";
+
+                parts.forEach((part, index) => {
+                    currentPath =
+                        currentPath
+                            ? `${currentPath}\\${part}`
+                            : part;
+
+                    if (!current.children.has(part)) {
+                        current.children.set(
+                            part,
+                            createTreeNode(
+                                part,
+                                currentPath,
+                                null
+                            )
+                        );
+                    }
+
+                    current = current.children.get(part);
+
+                    if (index === parts.length - 1) {
+                        current.item = item;
+                    }
+                });
+            });
+
+            return root;
+        }
+
+        function sortedTreeChildren(node) {
+            return Array.from(node.children.values())
+                .sort((left, right) => {
+                    const leftIsFolder =
+                        isFolderNode(left);
+
+                    const rightIsFolder =
+                        isFolderNode(right);
+
+                    if (leftIsFolder !== rightIsFolder) {
+                        return leftIsFolder ? -1 : 1;
+                    }
+
+                    return left.name.localeCompare(right.name);
+                });
+        }
+
+        function createTreeLabel(
+            node,
+            id,
+            isFile,
+            hasChildren
+        ) {
+            const isConfiguredPath = Boolean(node.item);
+            const isRestrictedPath =
+                node.path !== CONFIG.unrestrictedRootPath;
+
+            const row =
+                document.createElement("div");
+
+            row.className = "tree-row";
+
+            if (isFile || !hasChildren) {
+                const spacer =
+                    document.createElement("span");
+
+                spacer.className =
+                    "collapse-spacer";
+
+                spacer.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                row.appendChild(spacer);
+            } else {
+                const collapseButton =
+                    document.createElement("button");
+
+                collapseButton.className =
+                    "collapse-button";
+
+                collapseButton.type = "button";
+                collapseButton.textContent = "−";
+
+                collapseButton.setAttribute(
+                    "aria-expanded",
+                    "true"
+                );
+
+                collapseButton.setAttribute(
+                    "aria-controls",
+                    `${id}-children`
+                );
+
+                collapseButton.setAttribute(
+                    "aria-label",
+                    `Collapse ${node.name}`
+                );
+
+                row.appendChild(collapseButton);
+            }
+
+            const checkbox =
+                document.createElement("input");
+
+            checkbox.type = "checkbox";
+            checkbox.id = id;
+
+            checkbox.name =
+                isConfiguredPath
+                    ? "file"
+                    : "file-folder";
+
+            checkbox.value =
+                isConfiguredPath
+                    ? node.item.path
+                    : node.path;
+
+            checkbox.dataset.nodeType =
+                isFile ? "file" : "folder";
+
+            checkbox.checked = false;
+
+            if (isConfiguredPath) {
+                checkbox.dataset.label =
+                    node.item.label;
+
+                checkbox.dataset.restricted =
+                    isRestrictedPath
+                        ? "true"
+                        : "false";
+            }
+
+            const text =
+                document.createElement("span");
+
+            text.className = "tree-text";
+
+            const title =
+                document.createElement("span");
+
+            title.className =
+                `tree-title ${isFile ? "file" : "folder"}`;
+
+            if (isFile) {
+                title.textContent =
+                    node.item.label;
+            } else {
+                const nodeType =
+                    document.createElement("span");
+
+                nodeType.className = "node-type";
+                nodeType.textContent = "[DIR]";
+
+                title.appendChild(nodeType);
+
+                title.appendChild(
+                    document.createTextNode(
+                        isConfiguredPath
+                            ? node.item.label
+                            : node.name
+                    )
+                );
+            }
+
+            text.appendChild(title);
+
+            const accessBadge =
+                document.createElement("span");
+
+            accessBadge.className =
+                isRestrictedPath
+                    ? "restricted-badge"
+                    : "standard-access-badge";
+
+            accessBadge.textContent =
+                isRestrictedPath
+                    ? "Restricted access"
+                    : "Standard access";
+
+            text.appendChild(accessBadge);
+
+            if (isConfiguredPath) {
+                const detail =
+                    document.createElement("span");
+
+                detail.className =
+                    "tree-detail";
+
+                detail.textContent =
+                    node.item.path;
+
+                text.appendChild(detail);
+            }
+
+            const textLabel =
+                document.createElement("label");
+
+            textLabel.setAttribute("for", id);
+            textLabel.appendChild(text);
+
+            row.append(
+                checkbox,
+                textLabel
+            );
+
+            return row;
+        }
+
+        function renderTreeNode(node, idPrefix) {
+            const childNodes =
+                sortedTreeChildren(node);
+
+            const isFile =
+                Boolean(
+                    node.item &&
+                    isFilePath(node.item.path)
+                );
+
+            const hasChildren =
+                childNodes.length > 0;
+
+            const wrapper =
+                document.createElement("div");
+
+            wrapper.className = "tree-node";
+
+            if (node.name) {
+                wrapper.appendChild(
+                    createTreeLabel(
+                        node,
+                        idPrefix,
+                        isFile,
+                        hasChildren
+                    )
+                );
+            }
+
+            if (hasChildren) {
+                const children =
+                    document.createElement("div");
+
+                children.className =
+                    node.name
+                        ? "tree-children"
+                        : "file-tree";
+
+                if (node.name) {
+                    children.id =
+                        `${idPrefix}-children`;
+                }
+
+                childNodes.forEach(
+                    (child, index) => {
+                        children.appendChild(
+                            renderTreeNode(
+                                child,
+                                `${idPrefix}-${index}`
+                            )
+                        );
+                    }
+                );
+
+                wrapper.appendChild(children);
+            }
+
+            return wrapper;
+        }
+
+        function renderFileTree() {
+            const tree =
+                buildFileTree(CONFIG.filePaths);
+
+            fileOptions.appendChild(
+                renderTreeNode(
+                    tree,
+                    "file-tree"
+                )
+            );
+        }
+
+        function getNodeCheckbox(treeNode) {
+            return treeNode.querySelector(
+                ":scope > .tree-row input[type='checkbox']"
+            );
+        }
+
+        function getChildContainer(treeNode) {
+            return treeNode.querySelector(
+                ":scope > .tree-children"
+            );
+        }
+
+        function getChildCheckboxes(treeNode) {
+            const childContainer =
+                getChildContainer(treeNode);
+
+            if (!childContainer) {
+                return [];
+            }
+
+            return Array.from(
+                childContainer.querySelectorAll(
+                    ":scope > .tree-node > .tree-row input[type='checkbox']"
+                )
+            );
+        }
+
+        function getDescendantCheckboxes(treeNode) {
+            const childContainer =
+                getChildContainer(treeNode);
+
+            if (!childContainer) {
+                return [];
+            }
+
+            return Array.from(
+                childContainer.querySelectorAll(
+                    'input[type="checkbox"]'
+                )
+            );
+        }
+
+        function updateFolderState(folderCheckbox) {
+            const treeNode =
+                folderCheckbox.closest(".tree-node");
+
+            const childCheckboxes =
+                getChildCheckboxes(treeNode);
+
+            if (!childCheckboxes.length) {
+                return;
+            }
+
+            const checkedCount =
+                childCheckboxes.filter(
+                    checkbox => checkbox.checked
+                ).length;
+
+            const indeterminateCount =
+                childCheckboxes.filter(
+                    checkbox => checkbox.indeterminate
+                ).length;
+
+            folderCheckbox.checked =
+                checkedCount ===
+                childCheckboxes.length;
+
+            folderCheckbox.indeterminate =
+                (
+                    checkedCount > 0 ||
+                    indeterminateCount > 0
+                ) &&
+                checkedCount <
+                childCheckboxes.length;
+        }
+
+        function updateAncestorFolderStates(
+            startCheckbox
+        ) {
+            let currentNode =
+                startCheckbox.closest(".tree-node");
+
+            while (currentNode) {
+                const parentChildren =
+                    currentNode.parentElement;
+
+                const parentNode =
+                    parentChildren
+                        ? parentChildren.closest(
+                            ".tree-node"
+                        )
+                        : null;
+
+                if (parentNode) {
+                    const parentCheckbox =
+                        getNodeCheckbox(parentNode);
+
+                    if (
+                        parentCheckbox &&
+                        parentCheckbox.dataset.nodeType ===
+                        "folder"
+                    ) {
+                        updateFolderState(
+                            parentCheckbox
+                        );
+                    }
+                }
+
+                currentNode = parentNode;
+            }
+        }
+
+        function syncFolderSelection(
+            folderCheckbox
+        ) {
+            const treeNode =
+                folderCheckbox.closest(".tree-node");
+
+            const descendants =
+                getDescendantCheckboxes(treeNode);
+
+            folderCheckbox.indeterminate = false;
+
+            descendants.forEach(checkbox => {
+                checkbox.checked =
+                    folderCheckbox.checked;
+
+                checkbox.indeterminate = false;
+            });
+        }
+
+        function handleFileTreeChange(event) {
+            const checkbox = event.target;
+
+            if (!checkbox.matches('input[type="checkbox"]')) {
+                return;
+            }
+
+            if (checkbox.value === CONFIG.unrestrictedRootPath) {
+                syncFolderSelection(checkbox);
+            } else {
+                const rootCheckbox = Array.from(
+                    fileOptions.querySelectorAll('input[type="checkbox"]')
+                ).find(input => input.value === CONFIG.unrestrictedRootPath);
+
+                if (rootCheckbox) {
+                    const rootNode = rootCheckbox.closest('.tree-node');
+                    const descendants = getDescendantCheckboxes(rootNode);
+                    const allSelected = descendants.every(input => input.checked);
+                    const anySelected = descendants.some(input => input.checked);
+
+                    rootCheckbox.checked = allSelected;
+                    rootCheckbox.indeterminate = anySelected && !allSelected;
+                }
+            }
+
+            updateSummary();
+            setStatus("[READY]");
+            hideFallback();
+        }
+
+        function handleFileTreeClick(event) {
+            const collapseButton =
+                event.target.closest(
+                    ".collapse-button"
+                );
+
+            if (!collapseButton) {
+                return;
+            }
+
+            const treeNode =
+                collapseButton.closest(
+                    ".tree-node"
+                );
+
+            const childContainer =
+                getChildContainer(treeNode);
+
+            if (!childContainer) {
+                return;
+            }
+
+            const isCollapsed =
+                childContainer.classList.toggle(
+                    "collapsed"
+                );
+
+            collapseButton.textContent =
+                isCollapsed ? "+" : "−";
+
+            collapseButton.setAttribute(
+                "aria-expanded",
+                isCollapsed
+                    ? "false"
+                    : "true"
+            );
+
+            const nodeTitle =
+                collapseButton
+                    .closest(".tree-row")
+                    .querySelector(".tree-title")
+                    .textContent
+                    .replace("[DIR]", "")
+                    .trim();
+
+            collapseButton.setAttribute(
+                "aria-label",
+                `${isCollapsed
+                    ? "Expand"
+                    : "Collapse"} ${nodeTitle}`
+            );
+        }
+
+        function renderOptions() {
+            fileOptions.innerHTML = "";
+            mailboxOptions.innerHTML = "";
+
+            if (!CONFIG.filePaths.length) {
+                fileOptions.innerHTML =
+                    '<p class="empty">[NO FILE PATHS CONFIGURED]</p>';
+            } else {
+                renderFileTree();
+            }
+
+            if (!CONFIG.groupMailboxes.length) {
+                mailboxOptions.innerHTML =
+                    '<p class="empty">[NO MAILBOXES CONFIGURED]</p>';
+            } else {
+                CONFIG.groupMailboxes.forEach(
+                    (item, index) => {
+                        mailboxOptions.appendChild(
+                            createOption(
+                                item,
+                                index,
+                                "mailbox"
+                            )
+                        );
+                    }
+                );
+            }
+
+            const noResources =
+                !CONFIG.filePaths.length &&
+                !CONFIG.groupMailboxes.length;
+
+            createDraftButton.disabled =
+                noResources;
+
+            copySelectionsButton.disabled =
+                noResources;
+
+            updateSummary();
+        }
+
+        function getSelected(type) {
+            return Array.from(
+                document.querySelectorAll(
+                    `input[name="${type}"]:checked`
+                )
+            ).map(input => ({
+                label: input.dataset.label,
+                value: input.value,
+                is_restricted:
+                    input.dataset.restricted ===
+                    "true"
+            }));
+        }
+
+        function getEmployeeName() {
+            return employeeNameInput
+                .value
+                .trim();
+        }
+
+        function updateSummary() {
+            const selectedFiles =
+                getSelected("file");
+
+            const selectedMailboxes =
+                getSelected("mailbox");
+
+            const total =
+                selectedFiles.length +
+                selectedMailboxes.length;
+
+            selectionCount.textContent =
+                String(total).padStart(2, "0");
+
+            selectionDetail.innerHTML =
+                `${selectedFiles.length} FILE PATH${selectedFiles.length === 1 ? "" : "S"}<br>` +
+                `${selectedMailboxes.length} MAILBOX${selectedMailboxes.length === 1 ? "" : "ES"}`;
+
+            fileCount.textContent =
+                `${selectedFiles.length} SELECTED`;
+
+            mailboxCount.textContent =
+                `${selectedMailboxes.length} SELECTED`;
+        }
+
+        function setAllFiles(checked) {
+            fileOptions
+                .querySelectorAll(
+                    'input[type="checkbox"]'
+                )
+                .forEach(input => {
+                    input.checked = checked;
+                    input.indeterminate = false;
+                });
+
+            updateSummary();
+            setStatus("[READY]");
+            hideFallback();
+        }
+
+        function setAllMailboxes(checked) {
+            mailboxOptions
+                .querySelectorAll(
+                    'input[type="checkbox"]'
+                )
+                .forEach(input => {
+                    input.checked = checked;
+                });
+
+            updateSummary();
+            setStatus("[READY]");
+            hideFallback();
+        }
+
+        function buildEmailContent(
+            employeeName,
+            selectedFiles,
+            selectedMailboxes
+        ) {
+            const subject =
+                employeeName
+                    ? `DEMO - Employee Onboarding - ${employeeName}`
+                    : "DEMO - Employee Onboarding - File Paths and Group Mailboxes";
+
+            const fileText =
+                selectedFiles.length
+                    ? selectedFiles
+                        .map(item => {
+                            const restrictedText =
+                                item.is_restricted
+                                    ? " [Restricted]"
+                                    : "";
+
+                            return (
+                                `- ${item.label}${restrictedText}: ${item.value}`
+                            );
+                        })
+                        .join("\n")
+                    : "- None selected";
+
+            const mailboxText =
+                selectedMailboxes.length
+                    ? selectedMailboxes
+                        .map(
+                            item =>
+                                `- ${item.label}: ${item.value}`
+                        )
+                        .join("\n")
+                    : "- None selected";
+
+            const body = [
+                "",
+                "DEMO DATA - NOT A REAL ACCESS REQUEST",
+                "",
+                "Employee name:",
+                SECTION_DIVIDER,
+                employeeName ||
+                "- Not provided",
+                "",
+                "Selected file paths:",
+                SECTION_DIVIDER,
+                fileText,
+                "",
+                "Selected group mailboxes:",
+                SECTION_DIVIDER,
+                mailboxText,
+                ""
+            ].join("\n");
+
+            const manualContent = [
+                `Subject: ${subject}`,
+                "",
+                body
+            ].join("\n");
+
+            return {
+                subject,
+                body,
+                manualContent
+            };
+        }
+
+        function buildSelectionText(
+            employeeName,
+            selectedFiles,
+            selectedMailboxes
+        ) {
+            const fileText =
+                selectedFiles.length
+                    ? selectedFiles
+                        .map(item => {
+                            const restrictedText =
+                                item.is_restricted
+                                    ? " [Restricted]"
+                                    : "";
+
+                            return (
+                                `- ${item.label}${restrictedText}:\n${item.value}`
+                            );
+                        })
+                        .join("\n\n")
+                    : "- None selected";
+
+            const mailboxText =
+                selectedMailboxes.length
+                    ? selectedMailboxes
+                        .map(
+                            item =>
+                                `- ${item.label}:\n${item.value}`
+                        )
+                        .join("\n\n")
+                    : "- None selected";
+
+            return [
+                "",
+                "DEMO DATA - NOT A REAL ACCESS REQUEST",
+                "",
+                "Employee name:",
+                SECTION_DIVIDER,
+                employeeName ||
+                "- Not provided",
+                "",
+                "Selected file paths:",
+                SECTION_DIVIDER,
+                fileText,
+                "",
+                "Selected group mailboxes:",
+                SECTION_DIVIDER,
+                mailboxText,
+                ""
+            ].join("\n");
+        }
+
+        function setStatus(message, type) {
+            statusEl.textContent =
+                message || "";
+
+            statusEl.className =
+                "status" +
+                (type ? ` ${type}` : "");
+        }
+
+        function hideFallback() {
+            fallbackOutput.classList.remove(
+                "visible"
+            );
+
+            fallbackCode.textContent = "";
+            copyStatus.textContent = "";
+            copyStatus.className = "status";
+        }
+
+        function createDraft() {
+            const employeeName =
+                getEmployeeName();
+
+            const selectedFiles =
+                getSelected("file");
+
+            const selectedMailboxes =
+                getSelected("mailbox");
+
+            setStatus("");
+            hideFallback();
+
+            if (
+                !selectedFiles.length &&
+                !selectedMailboxes.length
+            ) {
+                setStatus(
+                    "[ERROR: SELECT AT LEAST ONE RESOURCE]",
+                    "error"
+                );
+                return;
+            }
+
+            const email =
+                buildEmailContent(
+                    employeeName,
+                    selectedFiles,
+                    selectedMailboxes
+                );
+
+            const mailtoLink =
+                "mailto:?subject=" +
+                encodeURIComponent(
+                    email.subject
+                ) +
+                "&body=" +
+                encodeURIComponent(
+                    email.body
+                );
+
+            if (
+                mailtoLink.length >
+                CONFIG.safeUrlLengthLimit
+            ) {
+                fallbackCode.textContent =
+                    email.manualContent;
+
+                fallbackOutput.classList.add(
+                    "visible"
+                );
+
+                setStatus(
+                    "[MANUAL COPY REQUIRED]",
+                    "error"
+                );
+
+                fallbackOutput.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+                return;
+            }
+
+            window.location.href =
+                mailtoLink;
+
+            setStatus(
+                "[OPENING EMAIL DRAFT]",
+                "success"
+            );
+        }
+
+        function clearSelections() {
+            employeeNameInput.value = "";
+
+            document
+                .querySelectorAll(
+                    'input[type="checkbox"]'
+                )
+                .forEach(input => {
+                    input.checked = false;
+                    input.indeterminate = false;
+                });
+
+            updateSummary();
+            setStatus("[RESET]");
+            hideFallback();
+            employeeNameInput.focus();
+        }
+
+        async function copyTextToClipboard(text) {
+            if (
+                navigator.clipboard &&
+                window.isSecureContext
+            ) {
+                await navigator.clipboard.writeText(
+                    text
+                );
+
+                return true;
+            }
+
+            const textarea =
+                document.createElement(
+                    "textarea"
+                );
+
+            textarea.value = text;
+
+            textarea.setAttribute(
+                "readonly",
+                ""
+            );
+
+            textarea.style.position =
+                "fixed";
+
+            textarea.style.left =
+                "-9999px";
+
+            document.body.appendChild(
+                textarea
+            );
+
+            textarea.select();
+
+            try {
+                return document.execCommand(
+                    "copy"
+                );
+            } finally {
+                document.body.removeChild(
+                    textarea
+                );
+            }
+        }
+
+        async function copySelectionsAsText() {
+            const employeeName =
+                getEmployeeName();
+
+            const selectedFiles =
+                getSelected("file");
+
+            const selectedMailboxes =
+                getSelected("mailbox");
+
+            setStatus("");
+            hideFallback();
+
+            if (
+                !selectedFiles.length &&
+                !selectedMailboxes.length
+            ) {
+                setStatus(
+                    "[ERROR: NOTHING SELECTED]",
+                    "error"
+                );
+                return;
+            }
+
+            const text =
+                buildSelectionText(
+                    employeeName,
+                    selectedFiles,
+                    selectedMailboxes
+                );
+
+            try {
+                const copied =
+                    await copyTextToClipboard(
+                        text
+                    );
+
+                if (!copied) {
+                    throw new Error(
+                        "Copy command was not completed."
+                    );
+                }
+
+                setStatus(
+                    "[SELECTION COPIED]",
+                    "success"
+                );
+            } catch (error) {
+                setStatus(
+                    "[ERROR: COPY FAILED — USE HTTPS OR COPY MANUALLY]",
+                    "error"
+                );
+            }
+        }
+
+        async function copyFallbackContent() {
+            const text =
+                fallbackCode.textContent;
+
+            if (!text) {
+                copyStatus.textContent =
+                    "[NOTHING TO COPY]";
+
+                copyStatus.className =
+                    "status error";
+
+                return;
+            }
+
+            try {
+                const copied =
+                    await copyTextToClipboard(
+                        text
+                    );
+
+                if (!copied) {
+                    throw new Error(
+                        "Copy command was not completed."
+                    );
+                }
+
+                copyStatus.textContent =
+                    "[EMAIL CONTENT COPIED]";
+
+                copyStatus.className =
+                    "status success";
+            } catch (error) {
+                const range =
+                    document.createRange();
+
+                range.selectNodeContents(
+                    fallbackCode
+                );
+
+                const selection =
+                    window.getSelection();
+
+                selection.removeAllRanges();
+                selection.addRange(range);
+
+                copyStatus.textContent =
+                    "[COPY FAILED — TEXT SELECTED FOR MANUAL COPY]";
+
+                copyStatus.className =
+                    "status error";
+            }
+        }
+
+        function setTreeExpansion(collapsed) {
+            fileOptions
+                .querySelectorAll(
+                    ".tree-children"
+                )
+                .forEach(container => {
+                    container.classList.toggle(
+                        "collapsed",
+                        collapsed
+                    );
+                });
+
+            fileOptions
+                .querySelectorAll(
+                    ".collapse-button"
+                )
+                .forEach(button => {
+                    button.textContent =
+                        collapsed ? "+" : "−";
+
+                    button.setAttribute(
+                        "aria-expanded",
+                        collapsed
+                            ? "false"
+                            : "true"
+                    );
+                });
+        }
+
+        createDraftButton.addEventListener(
+            "click",
+            createDraft
+        );
+
+        copySelectionsButton.addEventListener(
+            "click",
+            copySelectionsAsText
+        );
+
+        clearButton.addEventListener(
+            "click",
+            clearSelections
+        );
+
+        copyButton.addEventListener(
+            "click",
+            copyFallbackContent
+        );
+
+        selectAllFilesButton.addEventListener(
+            "click",
+            () => setAllFiles(true)
+        );
+
+        selectNoFilesButton.addEventListener(
+            "click",
+            () => setAllFiles(false)
+        );
+
+        selectAllMailboxesButton.addEventListener(
+            "click",
+            () => setAllMailboxes(true)
+        );
+
+        selectNoMailboxesButton.addEventListener(
+            "click",
+            () => setAllMailboxes(false)
+        );
+
+        expandAllButton.addEventListener(
+            "click",
+            () => setTreeExpansion(false)
+        );
+
+        collapseAllButton.addEventListener(
+            "click",
+            () => setTreeExpansion(true)
+        );
+
+        employeeNameInput.addEventListener(
+            "input",
+            () => {
+                setStatus("[READY]");
+                hideFallback();
+            }
+        );
+
+        mailboxOptions.addEventListener(
+            "change",
+            () => {
+                updateSummary();
+                setStatus("[READY]");
+                hideFallback();
+            }
+        );
+
+        fileOptions.addEventListener(
+            "change",
+            handleFileTreeChange
+        );
+
+        fileOptions.addEventListener(
+            "click",
+            handleFileTreeClick
+        );
+
+        renderOptions();
+    </script>
+</body>
+
+</html>
