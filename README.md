@@ -1,17 +1,21 @@
-# Excel and HTML Showcase
+# My Portfolio | Excel, Outlook, and Web Development
 
-Explore Excel formulas, Power Query functions, VBA automation for Excel and Outlook, and standalone HTML demos. Each category links to examples and explains what you need to use them.
+I build tools that help people work with employee data, automate recurring office tasks, and find the information they need. These examples show how I use Excel, Power Query, VBA, HTML, CSS, and JavaScript to solve those problems.
 
-## Excel and Outlook
+## Data analysis and reporting
 
-- [Excel formulas](excel/formula/) — Filter appraisal records, calculate allocations, and fill notice templates with worksheet data.
-- [Power Query](excel/power_query/) — Find the newest workbook in a folder and import its data into a standardized table.
-- [VBA](excel/vba/) — Back up an Excel workbook or create Outlook rules that organize incoming messages.
+- **[Excel formulas](excel/formula/)** — I use dynamic arrays, `LET`, and `LAMBDA` to filter appraisal records, calculate totals by organization, and generate notices from validated worksheet data.
+- **[Power Query](excel/power_query/)** — I wrote two reusable functions that locate the newest workbook in a folder, standardize its data, and return a sorted table for reporting.
 
-## HTML demos
+## Office automation
 
-See the [HTML guide](html/) for instructions, or open an example directly.
+- **[Excel VBA](excel/vba/workbook_backup.md)** — I built a macro that checks the backup path, creates missing folders, and saves a workbook copy with a monthly filename.
+- **[Outlook VBA](excel/vba/)** — I wrote a tool that checks for conflicting rules and validates staff names before creating a rule to organize incoming email.
 
-- [Employee Onboarding Checklist](html/Employee%20Onboarding%20Checklist.html) — Build a sample access request.
-- [Employee Onboarding Guide](html/Employee%20Onboarding%20Guide.html) — Review tasks before the start date and during the first week.
-- [Organizational Directory](html/Organizational%20Directory.html) — Look up an organization by code or routing symbol.
+## Web development and onboarding
+
+I built three [standalone web pages](html/) to guide new employees through onboarding and help staff find organizational information.
+
+- **[Employee Onboarding Checklist](html/Employee%20Onboarding%20Checklist.html)** — I turned a list of file paths and group mailboxes into an interactive checklist that builds a sample access request from the user's selections.
+- **[Employee Onboarding Guide](html/Employee%20Onboarding%20Guide.html)** — I organized onboarding instructions by when employees need them, from preparation before their start date through their first week.
+- **[Organizational Directory](html/Organizational%20Directory.html)** — I built a searchable directory that lets users browse sample records or find an organization by code or routing symbol.
