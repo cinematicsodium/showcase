@@ -1,6 +1,6 @@
 # My Portfolio | Excel, Outlook, and Web Development
 
-I build tools that help people work with employee data, automate recurring office tasks, and find the information they need. These examples show how I use Excel, Power Query, VBA, HTML, CSS, and JavaScript to solve those problems.
+I build tools that help people work with employee data, automate recurring office tasks, and find the information they need. These examples show how I use Excel, Power Query, VBA, TypeScript, HTML, CSS, and JavaScript to solve those problems.
 
 ## Data analysis and reporting
 
@@ -9,6 +9,7 @@ I build tools that help people work with employee data, automate recurring offic
 
 ## Office automation
 
+- **[Excel Office Scripts](excel/office_scripts/append_new_records.md)** — I used TypeScript to check record IDs, append only new records to a report, and extend existing formulas to the new rows.
 - **[Excel VBA](excel/vba/workbook_backup.md)** — I built a macro that checks the backup path, creates missing folders, and saves a workbook copy with a monthly filename.
 - **[Outlook VBA](excel/vba/)** — I wrote a tool that checks for conflicting rules and validates staff names before creating a rule to organize incoming email.
 
