@@ -25,30 +25,30 @@ const MAPPINGS: ColumnMapping[] = [
 ];
 
 function main(workbook: ExcelScript.Workbook): void {
-    const source: ExcelScript.Table = getTable(
+    const source: ExcelScript.Table = get_table(
         workbook, SOURCE_TABLE
     );
 
-    const target: ExcelScript.Table = getTable(
+    const target: ExcelScript.Table = get_table(
         workbook, TARGET_TABLE
     );
 
-    const source_indexes: number[] = getColumnIndexes(
+    const source_indexes: number[] = get_column_indexes(
         source,
         MAPPINGS.map((mapping: ColumnMapping): string => mapping[0])
     );
 
-    const target_indexes: number[] = getColumnIndexes(
+    const target_indexes: number[] = get_column_indexes(
         target,
         MAPPINGS.map((mapping: ColumnMapping): string => mapping[1])
     );
 
-    const source_rows: CellValue[][] = getRows(source);
+    const source_rows: CellValue[][] = get_rows(source);
     const target_count: number = target.getRowCount();
 
-    const target_ids: Set<string> = getTargetIDs(target);
+    const target_ids: Set<string> = get_target_ids(target);
 
-    const new_rows: CellValue[][] = buildNewRows(
+    const new_rows: CellValue[][] = build_new_rows(
         source_rows,
         source_indexes,
         target_indexes,
@@ -64,14 +64,14 @@ function main(workbook: ExcelScript.Workbook): void {
             );
         }
 
-        const formulas: Map<number, string> = getFormulaTemplate(
+        const formulas: Map<number, string> = get_formula_template(
             target,
             target_indexes
         );
 
         target.addRows(-1, new_rows);
 
-        extendFormulas(
+        extend_formulas(
             target,
             formulas,
             target_count,
@@ -86,11 +86,11 @@ function main(workbook: ExcelScript.Workbook): void {
     }));
 }
 
-function getTable(
+function get_table(
     workbook: ExcelScript.Workbook,
     name: string
 ): ExcelScript.Table {
-    const table: ExcelScript.Table = workbook.getTable(name);
+    const table: ExcelScript.Table = workbook.get_table(name);
 
     if (!table) {
         throw new Error(`Missing table: ${name}`);
@@ -99,7 +99,7 @@ function getTable(
     return table;
 }
 
-function getColumnIndexes(
+function get_column_indexes(
     table: ExcelScript.Table,
     names: string[]
 ): number[] {
@@ -122,7 +122,7 @@ function getColumnIndexes(
     });
 }
 
-function getRows(
+function get_rows(
     table: ExcelScript.Table
 ): CellValue[][] {
     if (table.getRowCount() === 0) {
@@ -134,7 +134,7 @@ function getRows(
         .getValues();
 }
 
-function getTargetIDs(
+function get_target_ids(
     target: ExcelScript.Table
 ): Set<string> {
     const ids: Set<string> = new Set<string>();
@@ -173,7 +173,7 @@ function getTargetIDs(
     return ids;
 }
 
-function buildNewRows(
+function build_new_rows(
     source_rows: CellValue[][],
     source_indexes: number[],
     target_indexes: number[],
@@ -221,7 +221,7 @@ function buildNewRows(
     return new_rows;
 }
 
-function getFormulaTemplate(
+function get_formula_template(
     target: ExcelScript.Table,
     mapped_indexes: number[]
 ): Map<number, string> {
@@ -255,7 +255,7 @@ function getFormulaTemplate(
     return template;
 }
 
-function extendFormulas(
+function extend_formulas(
     target: ExcelScript.Table,
     template: Map<number, string>,
     start_row: number,
