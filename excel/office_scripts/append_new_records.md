@@ -33,31 +33,31 @@ function main(workbook: ExcelScript.Workbook): void {
         workbook, TARGET_TABLE
     );
 
-    const sourceIndexes: number[] = getColumnIndexes(
+    const source_indexes: number[] = getColumnIndexes(
         source,
         MAPPINGS.map((mapping: ColumnMapping): string => mapping[0])
     );
 
-    const targetIndexes: number[] = getColumnIndexes(
+    const target_indexes: number[] = getColumnIndexes(
         target,
         MAPPINGS.map((mapping: ColumnMapping): string => mapping[1])
     );
 
-    const sourceRows: CellValue[][] = getRows(source);
-    const targetCount: number = target.getRowCount();
+    const source_rows: CellValue[][] = getRows(source);
+    const target_count: number = target.getRowCount();
 
-    const targetIDs: Set<string> = getTargetIDs(target);
+    const target_ids: Set<string> = getTargetIDs(target);
 
-    const newRows: CellValue[][] = buildNewRows(
-        sourceRows,
-        sourceIndexes,
-        targetIndexes,
-        targetIDs,
+    const new_rows: CellValue[][] = buildNewRows(
+        source_rows,
+        source_indexes,
+        target_indexes,
+        target_ids,
         target.getColumns().length
     );
 
-    if (newRows.length > 0) {
-        if (targetCount === 0) {
+    if (new_rows.length > 0) {
+        if (target_count === 0) {
             throw new Error(
                 `Cannot append to ${TARGET_TABLE}: ` +
                 "the table has no existing formula template row."
@@ -66,23 +66,23 @@ function main(workbook: ExcelScript.Workbook): void {
 
         const formulas: Map<number, string> = getFormulaTemplate(
             target,
-            targetIndexes
+            target_indexes
         );
 
-        target.addRows(-1, newRows);
+        target.addRows(-1, new_rows);
 
         extendFormulas(
             target,
             formulas,
-            targetCount,
-            newRows.length
+            target_count,
+            new_rows.length
         );
     }
 
     console.log(JSON.stringify({
-        source: sourceRows.length,
-        added: newRows.length,
-        skipped: sourceRows.length - newRows.length
+        source: source_rows.length,
+        added: new_rows.length,
+        skipped: source_rows.length - new_rows.length
     }));
 }
 
@@ -107,14 +107,14 @@ function getColumnIndexes(
         .getHeaderRowRange()
         .getTexts()[0];
 
-    const tableName: string = table.getName();
+    const table_name: string = table.getName();
 
     return names.map((name: string): number => {
         const index: number = headers.indexOf(name);
 
         if (index === -1) {
             throw new Error(
-                `Missing column: ${tableName}[${name}]`
+                `Missing column: ${table_name}[${name}]`
             );
         }
 
@@ -174,17 +174,17 @@ function getTargetIDs(
 }
 
 function buildNewRows(
-    sourceRows: CellValue[][],
-    sourceIndexes: number[],
-    targetIndexes: number[],
-    targetIDs: Set<string>,
-    targetWidth: number
+    source_rows: CellValue[][],
+    source_indexes: number[],
+    target_indexes: number[],
+    target_ids: Set<string>,
+    target_width: number
 ): CellValue[][] {
     const seen: Set<string> = new Set<string>();
-    const newRows: CellValue[][] = [];
+    const new_rows: CellValue[][] = [];
 
-    for (const sourceRow of sourceRows) {
-        const id: CellValue = sourceRow[sourceIndexes[0]];
+    for (const source_row of source_rows) {
+        const id: CellValue = source_row[source_indexes[0]];
 
         if (typeof id !== "string" || !id.trim()) {
             throw new Error(
@@ -200,30 +200,30 @@ function buildNewRows(
 
         seen.add(id);
 
-        if (targetIDs.has(id)) {
+        if (target_ids.has(id)) {
             continue;
         }
 
-        const row: CellValue[] = Array(targetWidth).fill("");
+        const row: CellValue[] = Array(target_width).fill("");
 
         for (
             let index: number = 0;
-            index < sourceIndexes.length;
+            index < source_indexes.length;
             index++
         ) {
-            row[targetIndexes[index]] =
-                sourceRow[sourceIndexes[index]];
+            row[target_indexes[index]] =
+                source_row[source_indexes[index]];
         }
 
-        newRows.push(row);
+        new_rows.push(row);
     }
 
-    return newRows;
+    return new_rows;
 }
 
 function getFormulaTemplate(
     target: ExcelScript.Table,
-    mappedIndexes: number[]
+    mapped_indexes: number[]
 ): Map<number, string> {
     const formulas: string[] = target
         .getRangeBetweenHeaderAndTotal()
@@ -238,7 +238,7 @@ function getFormulaTemplate(
         index < formulas.length;
         index++
     ) {
-        if (mappedIndexes.includes(index)) {
+        if (mapped_indexes.includes(index)) {
             continue;
         }
 
@@ -258,10 +258,10 @@ function getFormulaTemplate(
 function extendFormulas(
     target: ExcelScript.Table,
     template: Map<number, string>,
-    startRow: number,
-    rowCount: number
+    start_row: number,
+    row_count: number
 ): void {
-    if (rowCount <= 0 || template.size === 0) {
+    if (row_count <= 0 || template.size === 0) {
         return;
     }
 
@@ -272,16 +272,16 @@ function extendFormulas(
         formula: string,
         index: number
     ): void => {
-        const formulaRange: ExcelScript.Range = body
-            .getCell(startRow, index)
-            .getResizedRange(rowCount - 1, 0);
+        const formula_range: ExcelScript.Range = body
+            .getCell(start_row, index)
+            .getResizedRange(row_count - 1, 0);
 
-        const formulaRows: string[][] = Array.from(
-            { length: rowCount },
+        const formula_rows: string[][] = Array.from(
+            { length: row_count },
             (): string[] => [formula]
         );
 
-        formulaRange.setFormulasR1C1(formulaRows);
+        formula_range.setFormulasR1C1(formula_rows);
     });
 }
 ```
