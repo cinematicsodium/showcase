@@ -1,0 +1,18 @@
+# ignore all files
+*
+
+# still descend into directories
+!*/
+
+# whitelist file types
+!*.html
+!*.md
+!*.py
+
+# keep this file
+!.gitignore
+
+# add exceptions here, e.g.:
+# !README.md
+# !pyproject.toml
+# !requirements*.txt
